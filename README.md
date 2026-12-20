@@ -1,0 +1,82 @@
+# Homelab NAS caseiro (gabinete impresso em 3D + CasaOS)
+
+Servidor NAS e homelab compacto: placa Intel Mini-ITX de 4ª geração, gabinete
+impresso em PETG, alimentação por PicoPSU com fonte externa de 12 V e
+**Ubuntu Server + CasaOS** para gerenciar arquivos, mídia e containers.
+
+| Meta | Valor |
+|---|---|
+| Plataforma | Mini-ITX LGA 1150 (H81/B85) + Core i5 de 4ª geração |
+| Memória | 16 GB DDR3 (2x 8 GB, dual channel) |
+| Sistema | SSD SATA de 120 GB, separado dos dados |
+| Dados | 2 TB na fase 1, 4 TB na fase 2 (2x HD 3,5" de 2 TB) |
+| Energia | PicoPSU 12 V + fonte chaveada externa 12 V / 20 A |
+| Gabinete | PETG impresso, ~700 g de filamento |
+
+Vídeo de referência:
+<https://www.youtube.com/watch?v=0SWVslcWwMs>
+
+## Estado
+
+- [x] Escolha das peças → [`docs/compras.md`](docs/compras.md)
+- [ ] Compra das peças
+- [ ] Modelo do gabinete (STL em [`cad/`](cad/)) → parâmetros em [`docs/impressao.md`](docs/impressao.md)
+- [ ] Impressão e montagem
+- [ ] Instalação do Ubuntu Server e do CasaOS → [`docs/software.md`](docs/software.md)
+- [ ] Fase 2: segundo HD e união dos discos
+
+## Armazenamento
+
+- **Sistema e containers:** 1x SSD SATA 120 GB. O Ubuntu, o CasaOS e os dados
+  dos containers ficam aqui; se o sistema quebrar, os HDs não são tocados.
+- **Dados, fase 1:** 1x HD 3,5" de 2 TB.
+- **Dados, fase 2:** +1x HD 3,5" de 2 TB. Os dois discos aparecem como uma pasta
+  só de 4 TB pelo MergerFS (recurso de "unir armazenamento" do CasaOS), sem
+  formatar o primeiro disco.
+
+> **MergerFS não é RAID nem backup.** Ele só junta os discos numa pasta. Se um
+> HD morrer, os arquivos que estavam nele se perdem (os do outro continuam). O
+> que não pode ser perdido precisa de cópia em outro lugar.
+
+## Lista de materiais (resumo)
+
+| Categoria | Componente | Especificação | Qtd |
+| :--- | :--- | :--- | :---: |
+| **Placa-mãe** | Mini-ITX LGA 1150 (H81 / B85) | 17x17 cm, pelo menos 3 portas SATA | 1 |
+| **Processador** | Intel Core i5-4570 / i5-4670 | 4 núcleos, vídeo integrado (Quick Sync) | 1 |
+| **Memória** | DDR3 1600 MHz | 2x 8 GB (16 GB dual channel) | 1 kit |
+| **Refrigeração** | Cooler de CPU baixo | LGA 1150, altura que caiba no gabinete | 1 |
+| **Fonte interna** | PicoPSU DC-ATX | 12 V, 24 pinos + P4 de 4 pinos da CPU | 1 |
+| **Fonte externa** | Fonte chaveada 12 V | 20 A / 240 W bivolt + plugue P4 5,5x2,5 mm | 1 |
+| **Disco do sistema** | SSD SATA 2,5" | 120 GB | 1 |
+| **Disco de dados** | HD 3,5" SATA (NAS / enterprise) | 2 TB (fase 2: mais 1) | 1 |
+| **Filamento** | PETG 1,75 mm | aguenta ~75-80 °C | ~700 g |
+| **Fixação** | Insertos roscados M3 + parafusos M3 | latão, inserção com ferro de solda | 1 kit |
+| **Acessórios** | Botão de power + divisor de energia SATA | botão 12 ou 16 mm | 1 |
+
+Modelos, lojas e observações de cada peça: [`docs/compras.md`](docs/compras.md).
+
+## Software
+
+1. **Sistema:** Ubuntu Server LTS, sem interface gráfica.
+2. **Painel e apps:** [CasaOS](https://casaos.zimaspace.com/)
+   - **Jellyfin:** servidor de mídia na rede local (usa o Quick Sync do i5 para
+     converter vídeo).
+   - **Samba:** pastas compartilhadas na rede (SMB).
+   - **MergerFS:** união dos HDs na fase 2.
+   - **Docker:** containers extras (Pi-hole ou AdGuard Home, Tailscale ou WireGuard).
+
+Passo a passo: [`docs/software.md`](docs/software.md).
+
+## Estrutura do repositório
+
+```
+homelab-nas/
+├── README.md
+├── cad/              # STL e arquivos-fonte do gabinete
+├── docs/
+│   ├── compras.md    # peças, lojas e cuidados na compra
+│   ├── impressao.md  # parâmetros de impressão e montagem do gabinete
+│   └── software.md   # instalação do Ubuntu Server e do CasaOS
+└── midia/            # fotos da montagem
+```
