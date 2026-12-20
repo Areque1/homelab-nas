@@ -1,0 +1,13 @@
+# fatiador e impressora: G-code e projetos gerados a partir dos STL
+*.gcode
+*.bgcode
+*.3mf.bak
+
+# segredos de serviços do servidor (senhas do Samba, chaves da VPN)
+.env
+*.key
+
+# sistema
+.DS_Store
+Thumbs.db
+*~
