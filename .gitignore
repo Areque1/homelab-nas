@@ -11,3 +11,11 @@
 .DS_Store
 Thumbs.db
 *~
+
+# montagem completa gerada só para conferência (cad/gabinete.py --montado)
+cad/stl/montagem.stl
+
+# ambiente e cache do Python (cad/gabinete.py)
+.venv/
+__pycache__/
+*.pyc
