@@ -32,4 +32,5 @@ são as peças mais sensíveis ao calor.
 - [ ] Ventoinha
 - [ ] Primeiro teste ligado fora do gabinete fechado, olhando as temperaturas
 
-Os arquivos STL e o arquivo-fonte do modelo ficam em [`../cad/`](../cad/).
+Modelo do gabinete: [Mini ITX NAS](https://www.printables.com/model/1132164-mini-itx-nas)
+(Printables). Link, checklist e observações em [`../cad/`](../cad/).

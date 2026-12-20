@@ -20,7 +20,8 @@ Vídeo de referência:
 
 - [x] Escolha das peças → [`docs/compras.md`](docs/compras.md)
 - [ ] Compra das peças
-- [ ] Modelo do gabinete (STL em [`cad/`](cad/)) → parâmetros em [`docs/impressao.md`](docs/impressao.md)
+- [x] Escolha do gabinete: [Mini ITX NAS](https://www.printables.com/model/1132164-mini-itx-nas) → [`cad/`](cad/)
+- [ ] Conferir licença, medidas e altura do cooler → parâmetros em [`docs/impressao.md`](docs/impressao.md)
 - [ ] Impressão e montagem
 - [ ] Instalação do Ubuntu Server e do CasaOS → [`docs/software.md`](docs/software.md)
 - [ ] Fase 2: segundo HD e união dos discos
@@ -84,7 +85,7 @@ Passo a passo: [`docs/software.md`](docs/software.md).
 ```
 homelab-nas/
 ├── README.md
-├── cad/              # STL e arquivos-fonte do gabinete
+├── cad/              # link do modelo do gabinete e checklist antes de imprimir
 ├── docs/
 │   ├── compras.md    # peças, lojas e cuidados na compra
 │   ├── impressao.md  # parâmetros de impressão e montagem do gabinete
