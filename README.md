@@ -24,6 +24,7 @@ Vídeo de referência (inspiração do visual do gabinete):
 - [ ] Conferir furos, I/O e altura do cooler com a placa na mão → [`docs/montagem.md`](docs/montagem.md)
 - [ ] Impressão → [`docs/impressao.md`](docs/impressao.md)
 - [ ] Montagem → [`docs/montagem.md`](docs/montagem.md)
+- [ ] Capa fechada para a fonte chaveada de 12 V (ainda não desenhada)
 - [ ] Instalação do Ubuntu Server e do CasaOS → [`docs/software.md`](docs/software.md)
 - [ ] Fase 2: segundo HD e união dos discos
 

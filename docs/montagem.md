@@ -63,7 +63,12 @@ Com a placa-mãe na mão:
 3. Encaixe a casca da frente: os 3 pinos entram nos furos da casca de trás.
 4. Por baixo, aperte os 4 parafusos M3 × 8 do fundo da bandeja. Na traseira,
    aperte os 2 parafusos M3 × 8 da bandeja.
-5. Passe o jack DC pelo furo da traseira e ligue na entrada da PicoPSU.
+5. **Energia:** passe o jack DC pelo furo da traseira e aperte a porca por
+   dentro. Solde no jack um pedaço curto de fio 1,5 mm² com um plugue P4 macho
+   na outra ponta e encaixe na entrada da PicoPSU. Confira a polaridade com o
+   multímetro antes de ligar: **positivo no pino central** nas duas pontas. Na
+   fonte chaveada, ligue o fio paralelo nos bornes V+ e V− e ponha o outro
+   plugue P4 macho na ponta.
 6. Coloque as tampas: a fechada do lado dos HDs (esquerda, vendo de frente) e a
    ventilada do lado da placa (direita). Cada uma leva 4 parafusos M3 × 8
    escareados nos cantos.

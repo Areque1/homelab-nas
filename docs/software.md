@@ -1,5 +1,19 @@
 # Software
 
+## 0. BIOS
+
+Com monitor e teclado ligados, entre na BIOS (tecla F2 ou Del na ASRock) e ajuste:
+
+| Opção | Valor | Por quê |
+|---|---|---|
+| Restore on AC/Power Loss | Power On | o NAS religa sozinho quando a energia volta |
+| SATA Mode | AHCI | padrão para Linux e para os HDs |
+| Primary Graphics Adapter | Onboard | o vídeo integrado continua ativo sem monitor (o Jellyfin usa para converter vídeo) |
+| Boot | SSD primeiro | depois da instalação, tire o pendrive da ordem de boot |
+| Ventoinha do gabinete (CHA_FAN) | modo automático | sobe a rotação com a temperatura |
+
+Os nomes das opções mudam um pouco de placa para placa.
+
 ## 1. Ubuntu Server
 
 1. Grave a imagem do Ubuntu Server LTS num pendrive.
@@ -11,6 +25,9 @@
    ```bash
    sudo apt update && sudo apt full-upgrade -y
    ```
+
+5. Fixe o IP do NAS: no roteador, crie uma reserva de DHCP para o endereço MAC
+   da placa de rede. Assim o endereço do painel e das pastas não muda.
 
 ## 2. CasaOS
 
@@ -42,3 +59,20 @@ Armazenamento do [`README`](../README.md).
 | Samba | pastas compartilhadas na rede (SMB) |
 | Pi-hole ou AdGuard Home | bloqueio de anúncios na rede |
 | Tailscale ou WireGuard | acesso de fora de casa por VPN, sem abrir portas no roteador |
+
+## 5. Monitoramento dos discos e da temperatura
+
+```bash
+sudo apt install -y smartmontools lm-sensors
+sudo sensors-detect --auto
+sensors                         # temperatura da CPU
+sudo smartctl -a /dev/sda       # saúde e temperatura do HD (troque sda por sdb...)
+```
+
+Confira de vez em quando:
+
+- **Temperatura dos HDs:** abaixo de 45 °C. Acima disso, aumente a rotação da
+  ventoinha da frente na BIOS.
+- **SMART:** os campos `Reallocated_Sector_Ct`, `Current_Pending_Sector` e
+  `Offline_Uncorrectable` devem ficar em 0. Se começarem a subir, o disco está
+  falhando: copie os dados e troque.

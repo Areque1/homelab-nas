@@ -29,12 +29,15 @@ discos e da placa ligados 24 horas.
 | **Cooler Noctua NH-L9i** (versão para LGA 1150/1155/1156) | 37 mm de altura com a ventoinha; cabe com folga nos 54,7 mm livres do gabinete e é silencioso | |
 | RGEEK 1106 PicoPSU DC-ATX 12 V 300 W | substitui a fonte ATX, encaixa direto no conector de 24 pinos | |
 | Fonte chaveada 12 V 20 A 240 W bivolt | sobra corrente na linha de 12 V para a partida de dois HDs ao mesmo tempo | |
-| Plugue P4 macho 5,5x2,5 mm | liga a saída da fonte chaveada à entrada da PicoPSU | |
+| Plugue P4 macho 5,5x2,5 mm (2 unidades) | um no cabo da fonte (entra no jack da traseira), outro no cabo interno até a PicoPSU | |
+| Fio paralelo 2 × 1,5 mm² (~2 m) e cabo de força com 3 pinos (com terra) | ligação da fonte chaveada; fio fino esquenta nos picos de ~10 A | |
 
 Antes de comprar:
 
 - **Kit upgrade:** confirme se a placa do anúncio é **Mini-ITX** (17x17 cm). Se
-  for Micro-ATX (24,4x24,4 cm), o gabinete muda de tamanho.
+  for Micro-ATX (24,4x24,4 cm), o gabinete muda de tamanho. Pergunte ao
+  vendedor se o **espelho de I/O** vem junto: placas avulsas de kit às vezes
+  vêm sem ele. Sem o espelho, a abertura traseira fica com frestas.
 - **Cooler:** compre o **NH-L9i** comum, que traz suporte para LGA 1150. O
   NH-L9i-17xx é só para LGA 1700 e **não serve**. Para um NAS, que passa a
   maior parte do tempo parado, ele dá conta do i5 (84 W). Em uso pesado e
@@ -45,8 +48,11 @@ Antes de comprar:
   ele tem. Confira também o plugue de entrada (5,5x2,5 mm ou bloco de 4 pinos)
   antes de comprar o plugue da fonte.
 - **Fonte chaveada:** é de caixa aberta, com borne de 127/220 V exposto. Ela
-  fica fora do gabinete principal ou numa capa impressa fechada, com terra
-  ligado.
+  fica fora do gabinete principal, numa capa fechada, com terra ligado. A capa
+  ainda não foi desenhada (ver o Estado no [`README`](../README.md)).
+- **Consumo:** parado, o NAS puxa uns 25-35 W (~3 A em 12 V). Nos picos (CPU no
+  máximo + HDs girando) chega perto de 120 W (~10 A). Fios, plugues e o jack da
+  traseira precisam aguentar esses 10 A.
 
 ## 3. Armazenamento
 
@@ -92,3 +98,19 @@ Para montar o gabinete de [`../cad/`](../cad/) (passo a passo em
 | Parafuso 6-32 × 1/4" (parafuso padrão de HD) | 8 | HDs nos trilhos | |
 | Pé de borracha adesivo, 10 a 11 mm | 4 | rebaixos do fundo | |
 | Espelho de I/O metálico | 1 | vem com a placa-mãe; encaixa na traseira | |
+
+## 5. Para a instalação (pode ser emprestado)
+
+| Item | Para quê |
+|---|---|
+| Ferro de solda com ponta reservada | colocar os insertos e soldar os fios do jack DC |
+| Pendrive de 8 GB ou mais | gravar o instalador do Ubuntu Server |
+| Monitor com HDMI (ou VGA/DVI, conforme a placa) e teclado USB | instalação e ajustes da BIOS; depois o NAS fica sem monitor |
+| Cabo de rede Cat5e ou Cat6 | ligar o NAS ao roteador; Wi-Fi não serve para NAS |
+| Pasta térmica | só se o cooler não trouxer (o NH-L9i já vem com a NT-H1) |
+
+## 6. Opcional
+
+- **Nobreak** de 600 VA ou mais: queda de energia no meio de uma gravação pode
+  corromper arquivos. Mesmo sem nobreak, configure a BIOS para religar sozinha
+  quando a energia voltar (ver [`software.md`](software.md)).
