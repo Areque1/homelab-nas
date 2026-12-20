@@ -3,6 +3,48 @@
 Peças escolhidas para o NAS, com o motivo de cada uma e o que conferir antes
 de comprar. A coluna **Link** fica para preencher com o anúncio usado.
 
+## Estimativa de custo
+
+Preços pesquisados em **20/12/2026**, sem frete. Os preços mudam bastante:
+confira antes de comprar.
+
+| Item | Preço estimado |
+|---|---:|
+| Kit B85 Mini-ITX + i5-4670 + 16 GB (AliExpress, com imposto de importação) | R$ 450 – 650 |
+| Cooler Noctua NH-L9i | R$ 390 – 520 |
+| Ventoinha Noctua NF-A9 chromax.black | R$ 190 |
+| PicoPSU 300 W | R$ 200 – 325 |
+| Fonte chaveada 12 V 20 A (vendedor bem avaliado) | R$ 40 – 50 |
+| SSD 120 GB | R$ 155 – 185 |
+| PETG branco, 2 rolos de 1 kg | R$ 200 – 240 |
+| Miudezas: insertos, parafusos, espaçadores, botão, jack DC, plugues, cabos SATA em 90°, cabo PP, cabo de força, prensa-cabos, pés | R$ 200 – 280 (estimativa) |
+| **Subtotal sem os HDs** | **~R$ 1.800 – 2.450** |
+| HD 4 TB CMR (WD Red Plus ou IronWolf), fase 1 | R$ 1.450 – 1.750 |
+| **Total da fase 1 (1 HD)** | **~R$ 3.300 – 4.200** |
+| Segundo HD de 4 TB, fase 2 | R$ 1.450 – 1.750 |
+| **Total com os 2 HDs** | **~R$ 4.700 – 5.900** |
+
+- **Kit do AliExpress:** o anúncio está em euro (~€ 64 a € 74). Acima de US$ 50
+  entra o imposto de importação; o valor final só aparece no carrinho.
+- **HDs:** são mais da metade do custo. Os preços encontrados foram de R$ 799,
+  em agregadores citando a KaBuM e provavelmente de uma oferta antiga, a
+  R$ 1.749,90 na Amazon. Vale esperar promoções e evitar vendedor parceiro sem
+  reputação.
+- **Fora da conta:** pendrive, monitor, teclado, cabo de rede e ferro de solda
+  (seção 5), e o nobreak opcional (~R$ 350 a 500).
+- **Energia:** ligado 24 horas, o NAS gasta ~25-35 W, cerca de 22 kWh por mês,
+  algo perto de R$ 20 por mês na conta de luz.
+
+Onde dá para economizar (~R$ 300 a 400):
+
+- **Ventoinha:** uma ventoinha preta genérica de 92 mm PWM custa ~R$ 30 a 50,
+  em vez de R$ 190. Faz um pouco mais de barulho.
+- **Cooler:** há coolers baixos para LGA 1150 por cerca de metade do preço (por
+  exemplo, ID-Cooling IS-40X, ~45 mm). Confira a altura exata e o suporte a
+  LGA 1150 antes de comprar: o limite no gabinete é de 52 mm acima da placa.
+- **Cooler do kit:** se o kit vier com cooler e ele tiver até 52 mm de altura,
+  serve por enquanto.
+
 ## 1. Filamento e insumos de impressão
 
 | Item | Por que | Link |
