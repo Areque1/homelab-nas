@@ -11,10 +11,14 @@ de comprar. A coluna **Link** fica para preencher com o anúncio usado.
 | Filamento Voolt3D PETG 1 kg, 1,75 mm (alternativa) | bom enrolamento e medida estável para os encaixes das paredes | |
 | Conjunto de insertos roscados M3 (150 peças) | o gabinete usa 22, de **M3 × 6 mm com 4,5 mm de diâmetro**; entram com ferro de solda comum | |
 
-O gabinete ([`../cad/`](../cad/)) gasta cerca de **850 g de PETG**: ~600 g
-claro (cascas e tampas) e ~250 g escuro (grade e bandeja). Compre 1 kg de cada
-cor; com as sobras dá para reimprimir uma peça que falhar. **Não use PLA:** ele amolece perto de 55-60 °C e empena com o
-calor contínuo dos discos e da placa ligados 24 horas.
+O gabinete ([`../cad/`](../cad/)) gasta cerca de **850 g de PETG branco**.
+Compre **2 rolos de 1 kg** da mesma marca e cor: um rolo só deixa ~150 g de
+sobra, o que não basta para reimprimir a casca de trás (~195 g) se ela falhar.
+Prefira branco fosco ou acetinado, que esconde melhor as linhas de camada nos
+frisos.
+
+**Não use PLA:** ele amolece perto de 55-60 °C e empena com o calor contínuo dos
+discos e da placa ligados 24 horas.
 
 ## 2. Placa-mãe, CPU, memória, refrigeração e energia
 
@@ -74,9 +78,9 @@ Para montar o gabinete de [`../cad/`](../cad/) (passo a passo em
 
 | Item | Qtd | Onde vai | Link |
 |---|:---:|---|---|
-| Ventoinha 92 × 92 × 25 mm, 12 V, 4 pinos PWM (ex.: Noctua NF-A9 PWM) | 1 | atrás da grade, puxando ar para os HDs | |
-| Botão metálico de 12 mm, contato momentâneo (volta sozinho), com fios | 1 | grade frontal → pinos PWR_SW | |
-| Jack DC fêmea de painel 5,5 × 2,5 mm (furo de 11 a 12 mm) | 1 | traseira → entrada da PicoPSU | |
+| Ventoinha 92 × 92 × 25 mm, 12 V, 4 pinos PWM, **preta** (ex.: Noctua NF-A9 chromax.black) | 1 | atrás da grade, puxando ar para os HDs; preta dá contraste atrás da grade branca | |
+| Botão metálico de 12 mm, contato momentâneo (volta sozinho), com fios | 1 | grade frontal → pinos PWR_SW; termine os fios num conector Dupont fêmea de 2 vias, ou compre o botão com cabo para placa-mãe | |
+| Jack DC fêmea de painel 5,5 × 2,5 mm, **de pelo menos 10 A** (furo de 11 a 12 mm) | 1 | traseira → entrada da PicoPSU; os mais simples aguentam só 3-5 A e esquentam, confira na ficha | |
 | Cabos SATA de dados com um conector em 90° | 3 | 2 HDs + SSD | |
 | Divisor (splitter) de energia SATA | 1 | se a PicoPSU tiver menos de 3 saídas SATA | |
 | Espaçador de latão M3 × 6 mm, macho-fêmea | 4 | placa-mãe na bandeja | |

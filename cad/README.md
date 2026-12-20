@@ -8,9 +8,9 @@ ventoinha de 92 mm e PicoPSU com fonte externa de 12 V. Medidas externas:
 ![Gabinete montado](previas/montado.png)
 
 O visual segue a ideia do gabinete do
-[vídeo de referência](https://www.youtube.com/watch?v=0SWVslcWwMs): moldura clara
-arredondada com frisos, grade frontal escura em espinha de peixe e tampas
-laterais com parafusos nos cantos. O desenho e as medidas são próprios. Nenhum
+[vídeo de referência](https://www.youtube.com/watch?v=0SWVslcWwMs): moldura
+arredondada com frisos, grade frontal em espinha de peixe e tampas laterais com
+parafusos nos cantos. Aqui todas as peças saem em PETG branco. O desenho e as medidas são próprios. Nenhum
 arquivo do modelo do vídeo foi usado ou copiado: a licença dele não permite
 modificar nem redistribuir.
 
@@ -22,14 +22,14 @@ modificar nem redistribuir.
 | [`stl/`](stl/) | peças prontas, já na posição de impressão |
 | [`previas/`](previas/) | imagens geradas a partir do modelo |
 
-| Peça | Tamanho na mesa (mm) | Cor sugerida |
-|---|---|---|
-| `casca-frente.stl` | 138 × 192 × 112 | clara |
-| `casca-tras.stl` | 138 × 192 × 107 | clara |
-| `tampa-esquerda.stl` (lado dos HDs, fechada) | 172 × 198 × 3 | clara |
-| `tampa-direita.stl` (lado do cooler, ventilada) | 172 × 198 × 3 | clara |
-| `grade-frontal.stl` | 126 × 180 × 12 | escura |
-| `bandeja.stl` (placa-mãe, HDs e SSD) | 186 × 175 × 65 | escura (fica escondida) |
+| Peça | Tamanho na mesa (mm) | PETG |
+|---|---|---:|
+| `casca-frente.stl` | 138 × 192 × 112 | ~165 g |
+| `casca-tras.stl` | 138 × 192 × 107 | ~195 g |
+| `tampa-esquerda.stl` (lado dos HDs, fechada) | 172 × 198 × 3 | ~115 g |
+| `tampa-direita.stl` (lado do cooler, ventilada) | 172 × 198 × 3 | ~95 g |
+| `grade-frontal.stl` | 126 × 180 × 12 | ~55 g |
+| `bandeja.stl` (placa-mãe, HDs e SSD) | 186 × 175 × 65 | ~220 g |
 
 ![Peças na posição de impressão](previas/pecas.png)
 

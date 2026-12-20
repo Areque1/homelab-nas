@@ -19,16 +19,16 @@ Parta do perfil de PETG da Ender-3 V3 KE no Creality Print e ajuste:
 | Ventoinha da peça | 30-50% | mais que isso enfraquece a união entre camadas |
 | Mesa | PEI texturizada, limpa com álcool | a face que encosta na mesa é a face visível da casca e da grade |
 
-## Peças, cor e ordem sugerida
+## Peças e ordem sugerida
 
-| Ordem | Peça | Cor | Observação |
-|---|---|---|---|
-| 1 | `grade-frontal.stl` | escura | menor peça: serve para testar o furo do botão, os insertos e a ventoinha |
-| 2 | `bandeja.stl` | escura (fica escondida) | antes de imprimir, confira os furos da placa (ver [`montagem.md`](montagem.md)) |
-| 3 | `casca-frente.stl` | clara | a face da frente fica na mesa |
-| 4 | `casca-tras.stl` | clara | confira a posição do I/O antes (ver [`montagem.md`](montagem.md)) |
-| 5 | `tampa-esquerda.stl` | clara | lado dos HDs, fechada |
-| 6 | `tampa-direita.stl` | clara | lado do cooler, com rasgos de ventilação |
+| Ordem | Peça | Observação |
+|---|---|---|
+| 1 | `grade-frontal.stl` | menor peça: serve para testar o furo do botão, os insertos e a ventoinha |
+| 2 | `bandeja.stl` | antes de imprimir, confira os furos da placa (ver [`montagem.md`](montagem.md)) |
+| 3 | `casca-frente.stl` | a face da frente fica na mesa |
+| 4 | `casca-tras.stl` | confira a posição do I/O antes (ver [`montagem.md`](montagem.md)) |
+| 5 | `tampa-esquerda.stl` | lado dos HDs, fechada |
+| 6 | `tampa-direita.stl` | lado do cooler, com rasgos de ventilação |
 
 ## Filamento
 
@@ -36,19 +36,20 @@ Estimativa a partir do volume das peças. As paredes de 3 mm saem quase maciças
 então o preenchimento muda pouco o total. O Creality Print mostra o valor exato
 ao fatiar.
 
-| Peça | Cor | PETG |
-|---|---|---:|
-| `casca-frente.stl` | clara | ~165 g |
-| `casca-tras.stl` | clara | ~195 g |
-| `tampa-esquerda.stl` | clara | ~115 g |
-| `tampa-direita.stl` | clara | ~95 g |
-| `grade-frontal.stl` | escura | ~55 g |
-| `bandeja.stl` | escura | ~220 g |
-| **Total** | | **~845 g** (~570 g claro + ~275 g escuro) |
+| Peça | PETG |
+|---|---:|
+| `casca-frente.stl` | ~165 g |
+| `casca-tras.stl` | ~195 g |
+| `tampa-esquerda.stl` | ~115 g |
+| `tampa-direita.stl` | ~95 g |
+| `grade-frontal.stl` | ~55 g |
+| `bandeja.stl` | ~220 g |
+| **Total** | **~845 g** |
 
-Com a bandeja na cor escura, um rolo de 1 kg de cada cor sobra para reimprimir
-qualquer peça que falhar. Imprimindo tudo numa cor só, o rolo de 1 kg fica no
-limite (~150 g de sobra).
+Todas as peças saem em **PETG branco**. Com 2 rolos de 1 kg sobra filamento
+para reimprimir qualquer peça que falhar. Imprima as peças visíveis (cascas,
+tampas e grade) do mesmo rolo, ou de rolos do mesmo lote: brancos de lotes
+diferentes podem ter tons um pouco diferentes.
 
 ## Insertos roscados
 
