@@ -1,36 +1,55 @@
-# Impressão e montagem do gabinete
+# Impressão do gabinete (Creality Ender-3 V3 KE)
 
-## Parâmetros de impressão
+As peças estão em [`../cad/stl/`](../cad/stl/), já giradas na posição de
+impressão: é só abrir no fatiador (Creality Print ou OrcaSlicer). **Nenhuma peça
+precisa de suporte nem de brim.**
+
+## Configuração
+
+Parta do perfil de PETG da Ender-3 V3 KE no Creality Print e ajuste:
 
 | Parâmetro | Valor | Motivo |
 |---|---|---|
-| Material | PETG 1,75 mm | o PLA empena com o calor dos HDs ligados 24/7 |
-| Paredes (perímetros) | 3 a 4 | rigidez das baias dos HDs |
-| Preenchimento | 20% a 25%, giroide | resistência igual em todas as direções |
-| Furos dos insertos | conforme o kit (M3) | o inserto entra quente e precisa de material em volta |
+| Material | PETG 1,75 mm | o PLA amolece perto de 60 °C e empena com o calor dos HDs ligados 24 horas |
+| Bico / mesa | 235-245 °C / 70-80 °C | faixa normal do PETG |
+| Camada | 0,2 mm | bom acabamento nos frisos sem demorar demais |
+| Paredes | 3 (4 na bandeja) | as paredes do gabinete têm 3 mm e saem quase maciças; a bandeja segura os HDs |
+| Preenchimento | 20-25%, giroide | |
+| Parede externa | 60-80 mm/s | o PETG rápido demais deixa fios e brilho irregular nos frisos |
+| Ventoinha da peça | 30-50% | mais que isso enfraquece a união entre camadas |
+| Mesa | PEI texturizada, limpa com álcool | a face que encosta na mesa é a face visível da casca e da grade |
 
-## Ventilação
+## Peças, cor e ordem sugerida
 
-Deixe abertura para uma ventoinha de 80 ou 120 mm soprando direto nos HDs, com
-saída de ar do outro lado do gabinete. O ar passa primeiro pelos discos, que
-são as peças mais sensíveis ao calor.
+| Ordem | Peça | Cor | Observação |
+|---|---|---|---|
+| 1 | `grade-frontal.stl` | escura | menor peça: serve para testar o furo do botão, os insertos e a ventoinha |
+| 2 | `bandeja.stl` | qualquer | antes de imprimir, confira os furos da placa (ver [`montagem.md`](montagem.md)) |
+| 3 | `casca-frente.stl` | clara | a face da frente fica na mesa |
+| 4 | `casca-tras.stl` | clara | confira a posição do I/O antes (ver [`montagem.md`](montagem.md)) |
+| 5 | `tampa-esquerda.stl` | clara | lado dos HDs, fechada |
+| 6 | `tampa-direita.stl` | clara | lado do cooler, com rasgos de ventilação |
+
+Filamento: cerca de 650 g de PETG claro e 60 g de PETG escuro. Um rolo de 1 kg
+da cor principal basta.
 
 ## Insertos roscados
 
-1. Ferro de solda a ~220-240 °C, com uma ponta que não vá usar para soldar.
-2. Apoie o inserto reto no furo e deixe ele descer pelo próprio peso, sem forçar.
-3. Termine de nivelar com uma superfície plana e espere esfriar antes de
-   apertar parafusos.
+São 22 insertos M3 (4,5 mm de diâmetro × 6 mm), nos furos de 4,0 mm:
 
-## Montagem
+| Onde | Quantos |
+|---|---|
+| Cantos das duas cascas (parafusos das tampas) | 8 |
+| Orelhas laterais da grade (fixação na casca) | 4 |
+| Torres da grade (ventoinha) | 4 |
+| Bandeja: 4 abas no fundo e 2 nervuras atrás | 6 |
 
-- [ ] Insertos nos pontos da placa-mãe, dos HDs e das tampas
-- [ ] Placa-mãe com CPU, cooler e memória já montados fora do gabinete
-- [ ] PicoPSU no conector de 24 pinos + cabo P4 da CPU
-- [ ] SSD e HD(s) nas baias, cabos SATA de dados e de energia
-- [ ] Botão de power nos pinos PWR_SW do painel frontal da placa
-- [ ] Ventoinha
-- [ ] Primeiro teste ligado fora do gabinete fechado, olhando as temperaturas
+Como colocar:
 
-Modelo do gabinete: [Mini ITX NAS](https://www.printables.com/model/1132164-mini-itx-nas)
-(Printables). Link, checklist e observações em [`../cad/`](../cad/).
+1. Ferro de solda a 220-240 °C, com uma ponta reservada só para isso.
+2. Apoie o inserto reto no furo e deixe descer quase pelo próprio peso.
+3. Pare quando ficar 0,2 mm abaixo da superfície; nivele com algo plano e espere
+   esfriar antes de apertar parafusos.
+
+Se os insertos do seu kit tiverem outra medida, ajuste `INS_D` e `INS_P` no
+[`../cad/gabinete.py`](../cad/gabinete.py) e gere os STL de novo.
