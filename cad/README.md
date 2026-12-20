@@ -128,6 +128,13 @@ Montada, a capa mede 249 × 136 × 60 mm. Ela foi feita para uma fonte de
 O script confere se as peças cabem na mesa, se a fonte e as porcas dos
 prensa-cabos não colidem com a capa e se há parede em volta dos 6 insertos.
 
+## Licença
+
+Este projeto (modelos, código e documentação) está sob a
+[Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](../LICENSE).
+Qualquer pessoa pode imprimir, modificar e redistribuir, inclusive para vender,
+desde que dê o crédito, indique o que mudou e mantenha o link da licença.
+
 ## Alternativa com licença aberta
 
 Se quiser um gabinete já testado por outras pessoas, o

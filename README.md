@@ -87,10 +87,11 @@ Passo a passo: [`docs/software.md`](docs/software.md).
 ```
 homelab-nas/
 ├── README.md
+├── LICENSE           # CC BY 4.0
 ├── cad/
 │   ├── gabinete.py   # modelo paramétrico do gabinete (gera os STL e confere encaixes)
-│   ├── stl/          # peças prontas para imprimir
 │   ├── capa_fonte.py # capa da fonte chaveada de 12 V
+│   ├── stl/          # peças prontas para imprimir
 │   └── previas/      # imagens do gabinete
 ├── docs/
 │   ├── compras.md    # peças, lojas e cuidados na compra
@@ -99,3 +100,13 @@ homelab-nas/
 │   └── software.md   # instalação do Ubuntu Server e do CasaOS
 └── midia/            # fotos da montagem
 ```
+
+## Licença
+
+[CC BY 4.0](LICENSE): pode imprimir, modificar e redistribuir, inclusive para
+vender, desde que dê o crédito ao projeto
+([Areque1/homelab-nas](https://github.com/Areque1/homelab-nas)), indique o que
+mudou e mantenha o link da licença.
+
+O visual do gabinete foi inspirado no vídeo de referência, mas nenhum arquivo ou
+medida do modelo do vídeo foi usado.
