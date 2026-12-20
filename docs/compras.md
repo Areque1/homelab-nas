@@ -1,7 +1,12 @@
 # Lista de compras
 
 Peças escolhidas para o NAS, com o motivo de cada uma e o que conferir antes
-de comprar. A coluna **Link** fica para preencher com o anúncio usado.
+de comprar.
+
+Os links da coluna **Link** foram levantados em 20/12/2026 e não garantem preço
+nem estoque: confira antes de comprar e prefira anúncios vendidos e entregues
+pela própria loja. "Busca ML" é uma busca no Mercado Livre, para itens baratos
+com muitos vendedores. Linhas sem link ainda não têm anúncio escolhido.
 
 ## Estimativa de custo
 
@@ -50,8 +55,8 @@ Onde dá para economizar (~R$ 300 a 400):
 | Item | Por que | Link |
 |---|---|---|
 | Filamento 3D X-full PETG 1 kg, 1,75 mm | aguenta ~75-80 °C e imprime sem impressora fechada | |
-| Filamento Voolt3D PETG 1 kg, 1,75 mm (alternativa) | bom enrolamento e medida estável para os encaixes das paredes | |
-| Conjunto de insertos roscados M3 (150 peças) | o gabinete e a capa da fonte usam 28, de **M3 × 6 mm com 4,5 mm de diâmetro**; entram com ferro de solda comum | |
+| Filamento Voolt3D PETG 1 kg, 1,75 mm (alternativa) | bom enrolamento e medida estável para os encaixes das paredes |[Amazon (branco)](https://www.amazon.com.br/Filamento-PETG-Branco-Dental-1kg/dp/B09HMVW7G5) |
+| Conjunto de insertos roscados M3 (150 peças) | o gabinete e a capa da fonte usam 28, de **M3 × 6 mm com 4,5 mm de diâmetro**; entram com ferro de solda comum |[busca ML](https://lista.mercadolivre.com.br/insertos-roscados-m3) |
 
 O gabinete ([`../cad/`](../cad/)) gasta cerca de **850 g de PETG branco**.
 Compre **2 rolos de 1 kg** da mesma marca e cor: um rolo só deixa ~150 g de
@@ -67,12 +72,12 @@ discos e da placa ligados 24 horas.
 | Item | Por que | Link |
 |---|---|---|
 | Placa-mãe ASRock H81M-ITX | Mini-ITX 17x17 cm, LGA 1150, até 16 GB DDR3 | |
-| Kit Mini-ITX B85 + i5-4670 + 16 GB DDR3 1600 (alternativa, o do vídeo) | placa, CPU e memória por menos de R$ 450 no AliExpress, com estoque no Brasil | |
-| **Cooler Noctua NH-L9i** (versão para LGA 1150/1155/1156) | 37 mm de altura com a ventoinha; cabe com folga nos 54,7 mm livres do gabinete e é silencioso | |
-| RGEEK 1106 PicoPSU DC-ATX 12 V 300 W | substitui a fonte ATX, encaixa direto no conector de 24 pinos | |
-| Fonte chaveada 12 V 20 A 240 W bivolt | sobra corrente na linha de 12 V para a partida de dois HDs ao mesmo tempo | |
-| Plugue P4 macho 5,5x2,5 mm (2 unidades) | um no cabo da fonte (entra no jack da traseira), outro no cabo interno até a PicoPSU | |
-| Cabo PP 2 × 1,5 mm² (~2 m) e cabo de força com 3 pinos (com terra) | ligação da fonte chaveada; cabo redondo para o prensa-cabo vedar, e fio fino esquenta nos picos de ~10 A | |
+| Kit Mini-ITX B85 + i5-4670 + 16 GB DDR3 1600 (alternativa, o do vídeo) | placa, CPU e memória por menos de R$ 450 no AliExpress, com estoque no Brasil |[AliExpress (busca; lojas JINGSHA)](https://www.aliexpress.com/w/wholesale-i5-4670.html) |
+| **Cooler Noctua NH-L9i** (versão para LGA 1150/1155/1156) | 37 mm de altura com a ventoinha; cabe com folga nos 54,7 mm livres do gabinete e é silencioso |[Amazon](https://www.amazon.com.br/Cooler-Processador-CPU-Noctua-NH-L9i/dp/B009VCAJ7W) |
+| RGEEK 1106 PicoPSU DC-ATX 12 V 300 W | substitui a fonte ATX, encaixa direto no conector de 24 pinos |[Mercado Livre](https://produto.mercadolivre.com.br/MLB-2611411524-fonte-pico-dc-12v-300w-24-pin-atxmini-itx-psu-_JM) |
+| Fonte chaveada 12 V 20 A 240 W bivolt | sobra corrente na linha de 12 V para a partida de dois HDs ao mesmo tempo |[Mercado Livre](https://www.mercadolivre.com.br/fonte-chaveada-estabilizada-12v-20a-240w-bivolt/p/MLB45596759) |
+| Plugue P4 macho 5,5x2,5 mm (2 unidades) | um no cabo da fonte (entra no jack da traseira), outro no cabo interno até a PicoPSU |[busca ML](https://lista.mercadolivre.com.br/plugue-p4-macho-5,5x2,5) |
+| Cabo PP 2 × 1,5 mm² (~2 m) e cabo de força com 3 pinos (com terra) | ligação da fonte chaveada; cabo redondo para o prensa-cabo vedar, e fio fino esquenta nos picos de ~10 A |[cabo PP](https://lista.mercadolivre.com.br/cabo-pp-2x1,5mm) · [cabo de força](https://lista.mercadolivre.com.br/cabo-de-forca-tripolar) |
 
 Antes de comprar:
 
@@ -104,8 +109,9 @@ Antes de comprar:
 | Item | Por que | Link |
 |---|---|---|
 | SSD 120 GB SATA 2,5" Hawking | separa Ubuntu Server, CasaOS e containers dos arquivos; vendido com retirada na Truedata (Av. Djalma Batista, Manaus) | |
+| SSD Kingston A400 120 GB (alternativa) | marca conhecida, com 12 meses de garantia | [Pichau](https://www.pichau.com.br/ssd-kingston-a400-120gb-2-5-tlc-nand-sata-iii-sa400s37-120g) · [KaBuM](https://www.kabum.com.br/produto/85196) |
 | 2x HD Seagate Exos 7E10 4 TB 3,5" SATA (CMR) | linha enterprise, feito para ficar ligado 24/7 | |
-| 2x HD Seagate IronWolf 4 TB ou WD Red Plus 4 TB (alternativa, CMR) | linha NAS de 5400 RPM: menos calor, menos ruído e menos consumo na PicoPSU | |
+| 2x HD Seagate IronWolf 4 TB ou WD Red Plus 4 TB (alternativa, CMR) | linha NAS de 5400 RPM: menos calor, menos ruído e menos consumo na PicoPSU |WD Red Plus: [Amazon](https://www.amazon.com.br/HDD-PLUS-PARA-SERVIDOR-24X7/dp/B0BDXSK2K7) · [KaBuM](https://www.kabum.com.br/produto/515941/hd-3-5-polegadas-wd-red-plus-4tb-sata-iii-256mb-cache); IronWolf: [Pichau](https://www.pichau.com.br/hd-seagate-ironwolf-4tb-3-5-5400-rpm-sata-iii-6gb-s-cache-256mb-st4000vn006) · [KaBuM](https://www.kabum.com.br/produto/1051740/hd-seagate-ironwolf-4tb-nas-3-5-sata-3-5400rpm-st4000vn006) |
 
 Compre um HD na fase 1 e o segundo na fase 2, de preferência o mesmo modelo.
 O Exos gira a 7200 RPM: é mais rápido, mas esquenta e faz mais barulho; os de
@@ -129,29 +135,29 @@ Para montar o gabinete de [`../cad/`](../cad/) (passo a passo em
 
 | Item | Qtd | Onde vai | Link |
 |---|:---:|---|---|
-| Ventoinha 92 × 92 × 25 mm, 12 V, 4 pinos PWM, **preta** (ex.: Noctua NF-A9 chromax.black) | 1 | atrás da grade, puxando ar para os HDs; preta dá contraste atrás da grade branca | |
-| Botão metálico de 12 mm, contato momentâneo (volta sozinho), com fios | 1 | grade frontal → pinos PWR_SW; termine os fios num conector Dupont fêmea de 2 vias, ou compre o botão com cabo para placa-mãe | |
-| Jack DC fêmea de painel 5,5 × 2,5 mm, **de pelo menos 10 A** (furo de 11 a 12 mm) | 1 | traseira → entrada da PicoPSU; os mais simples aguentam só 3-5 A e esquentam, confira na ficha | |
-| Cabos SATA de dados com um conector em 90° | 3 | 2 HDs + SSD | |
-| Divisor (splitter) de energia SATA | 1 | se a PicoPSU tiver menos de 3 saídas SATA | |
-| Espaçador de latão M3 × 6 mm, macho-fêmea | 4 | placa-mãe na bandeja | |
-| Porca M3 | 4 | trava dos espaçadores, embutida na bandeja | |
-| Parafuso M3 × 5 com arruela (ou os que vêm com a placa) | 4 | placa-mãe nos espaçadores | |
-| Parafuso M3 × 8 escareado | 18 | tampas (8), grade (4), fundo (4) e traseira (2) da bandeja | |
-| Parafuso M3 × 30 + arruela | 4 | ventoinha | |
-| Parafuso M3 × 6 cabeça panela | 4 | SSD na bandeja | |
-| Parafuso 6-32 × 1/4" (parafuso padrão de HD) | 8 | HDs nos trilhos | |
-| Pé de borracha adesivo, 10 a 11 mm | 4 | rebaixos do fundo | |
-| Espelho de I/O metálico | 1 | vem com a placa-mãe; encaixa na traseira | |
+| Ventoinha 92 × 92 × 25 mm, 12 V, 4 pinos PWM, **preta** (ex.: Noctua NF-A9 chromax.black) | 1 | atrás da grade, puxando ar para os HDs; preta dá contraste atrás da grade branca |[Amazon](https://www.amazon.com.br/Noctua-NF-A9-PWM-chromax-Black-Swap-silenciosa/dp/B07ZHF2BPB) |
+| Botão metálico de 12 mm, contato momentâneo (volta sozinho), com fios | 1 | grade frontal → pinos PWR_SW; termine os fios num conector Dupont fêmea de 2 vias, ou compre o botão com cabo para placa-mãe |[busca ML](https://lista.mercadolivre.com.br/botao-metalico-12mm-pulsador) |
+| Jack DC fêmea de painel 5,5 × 2,5 mm, **de pelo menos 10 A** (furo de 11 a 12 mm) | 1 | traseira → entrada da PicoPSU; os mais simples aguentam só 3-5 A e esquentam, confira na ficha |[busca ML](https://lista.mercadolivre.com.br/jack-dc-femea-painel-10a) |
+| Cabos SATA de dados com um conector em 90° | 3 | 2 HDs + SSD |[busca ML](https://lista.mercadolivre.com.br/cabo-sata-90-graus) |
+| Divisor (splitter) de energia SATA | 1 | se a PicoPSU tiver menos de 3 saídas SATA |[busca ML](https://lista.mercadolivre.com.br/splitter-sata-energia) |
+| Espaçador de latão M3 × 6 mm, macho-fêmea | 4 | placa-mãe na bandeja |[busca ML](https://lista.mercadolivre.com.br/espacador-latao-m3-macho-femea) |
+| Porca M3 | 4 | trava dos espaçadores, embutida na bandeja |[busca ML](https://lista.mercadolivre.com.br/porca-m3) |
+| Parafuso M3 × 5 com arruela (ou os que vêm com a placa) | 4 | placa-mãe nos espaçadores |[busca ML](https://lista.mercadolivre.com.br/parafuso-m3x5) |
+| Parafuso M3 × 8 escareado | 18 | tampas (8), grade (4), fundo (4) e traseira (2) da bandeja |[busca ML](https://lista.mercadolivre.com.br/parafuso-m3x8-cabeca-chata) |
+| Parafuso M3 × 30 + arruela | 4 | ventoinha |[busca ML](https://lista.mercadolivre.com.br/parafuso-m3x30) |
+| Parafuso M3 × 6 cabeça panela | 4 | SSD na bandeja |[busca ML](https://lista.mercadolivre.com.br/parafuso-m3x6) |
+| Parafuso 6-32 × 1/4" (parafuso padrão de HD) | 8 | HDs nos trilhos |[busca ML](https://lista.mercadolivre.com.br/parafuso-hd-6-32) |
+| Pé de borracha adesivo, 10 a 11 mm | 4 | rebaixos do fundo |[busca ML](https://lista.mercadolivre.com.br/pe-de-borracha-adesivo-10mm) |
+| Espelho de I/O metálico | 1 | vem com a placa-mãe; encaixa na traseira |vem com a placa |
 
 Capa da fonte chaveada:
 
 | Item | Qtd | Onde vai | Link |
 |---|:---:|---|---|
-| Prensa-cabo PG9 (cabos de 4 a 8 mm) | 1 | entrada do cabo de força | |
-| Prensa-cabo PG11 (cabos de 5 a 10 mm) | 1 | saída do cabo de 12 V | |
-| Parafuso M3 × 8 escareado | 6 | pés da capa (insertos já contados acima) | |
-| Pé de borracha adesivo, 10 a 11 mm | 4 | rebaixos dos pés da capa | |
+| Prensa-cabo PG9 (cabos de 4 a 8 mm) | 1 | entrada do cabo de força |[busca ML](https://lista.mercadolivre.com.br/prensa-cabo-pg9) |
+| Prensa-cabo PG11 (cabos de 5 a 10 mm) | 1 | saída do cabo de 12 V |[busca ML](https://lista.mercadolivre.com.br/prensa-cabo-pg11) |
+| Parafuso M3 × 8 escareado | 6 | pés da capa (insertos já contados acima) |o mesmo do gabinete |
+| Pé de borracha adesivo, 10 a 11 mm | 4 | rebaixos dos pés da capa |o mesmo do gabinete |
 
 ## 5. Para a instalação (pode ser emprestado)
 
