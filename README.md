@@ -11,18 +11,19 @@ impresso em PETG, alimentação por PicoPSU com fonte externa de 12 V e
 | Sistema | SSD SATA de 120 GB, separado dos dados |
 | Dados | 4 TB na fase 1, 8 TB na fase 2 (2x HD 3,5" de 4 TB, CMR) |
 | Energia | PicoPSU 12 V + fonte chaveada externa 12 V / 20 A |
-| Gabinete | PETG impresso, ~700 g de filamento |
+| Gabinete | desenho próprio impresso em PETG, 138 × 214 × 192 mm (5,7 L) → [`cad/`](cad/) |
 
-Vídeo de referência:
+Vídeo de referência (inspiração do visual do gabinete):
 <https://www.youtube.com/watch?v=0SWVslcWwMs>
 
 ## Estado
 
 - [x] Escolha das peças → [`docs/compras.md`](docs/compras.md)
 - [ ] Compra das peças
-- [x] Escolha do gabinete: [Mini ITX NAS](https://www.printables.com/model/1132164-mini-itx-nas) → [`cad/`](cad/)
-- [ ] Conferir licença, medidas e altura do cooler → parâmetros em [`docs/impressao.md`](docs/impressao.md)
-- [ ] Impressão e montagem
+- [x] Gabinete para 2 HDs, no visual do vídeo → [`cad/`](cad/) (STL prontos para a Ender-3 V3 KE)
+- [ ] Conferir furos, I/O e altura do cooler com a placa na mão → [`docs/montagem.md`](docs/montagem.md)
+- [ ] Impressão → [`docs/impressao.md`](docs/impressao.md)
+- [ ] Montagem → [`docs/montagem.md`](docs/montagem.md)
 - [ ] Instalação do Ubuntu Server e do CasaOS → [`docs/software.md`](docs/software.md)
 - [ ] Fase 2: segundo HD e união dos discos
 
@@ -57,14 +58,14 @@ podem ir nas SATA2 sem perder velocidade.
 | **Placa-mãe** | Mini-ITX LGA 1150 (H81 / B85) | 17x17 cm, pelo menos 3 portas SATA | 1 |
 | **Processador** | Intel Core i5-4570 / i5-4670 | 4 núcleos, vídeo integrado (Quick Sync) | 1 |
 | **Memória** | DDR3 1600 MHz | 2x 8 GB (16 GB dual channel) | 1 kit |
-| **Refrigeração** | Cooler de CPU baixo | LGA 1150, altura que caiba no gabinete | 1 |
+| **Refrigeração** | Noctua NH-L9i (LGA 1150) + ventoinha de 92 mm | cooler de 37 mm; ventoinha nos HDs | 1 + 1 |
 | **Fonte interna** | PicoPSU DC-ATX | 12 V, 24 pinos + P4 de 4 pinos da CPU | 1 |
 | **Fonte externa** | Fonte chaveada 12 V | 20 A / 240 W bivolt + plugue P4 5,5x2,5 mm | 1 |
 | **Disco do sistema** | SSD SATA 2,5" | 120 GB | 1 |
 | **Discos de dados** | HD 3,5" SATA CMR (NAS / enterprise) | 4 TB (1 na fase 1, 1 na fase 2) | 2 |
-| **Filamento** | PETG 1,75 mm | aguenta ~75-80 °C | ~700 g |
-| **Fixação** | Insertos roscados M3 + parafusos M3 | latão, inserção com ferro de solda | 1 kit |
-| **Acessórios** | Botão de power + divisor de energia SATA | botão 12 ou 16 mm | 1 |
+| **Filamento** | PETG 1,75 mm | ~650 g claro + ~60 g escuro | 1 rolo + sobra |
+| **Fixação** | 22 insertos M3 × 6 + parafusos M3 e 6-32 | lista completa em `docs/compras.md` | 1 kit |
+| **Acessórios** | Botão de 12 mm, jack DC de painel, cabos SATA em 90° | | 1 |
 
 Modelos, lojas e observações de cada peça: [`docs/compras.md`](docs/compras.md).
 
@@ -85,10 +86,14 @@ Passo a passo: [`docs/software.md`](docs/software.md).
 ```
 homelab-nas/
 ├── README.md
-├── cad/              # link do modelo do gabinete e checklist antes de imprimir
+├── cad/
+│   ├── gabinete.py   # modelo paramétrico do gabinete (gera os STL e confere encaixes)
+│   ├── stl/          # peças prontas para imprimir
+│   └── previas/      # imagens do gabinete
 ├── docs/
 │   ├── compras.md    # peças, lojas e cuidados na compra
-│   ├── impressao.md  # parâmetros de impressão e montagem do gabinete
+│   ├── impressao.md  # configuração da Ender-3 V3 KE e insertos
+│   ├── montagem.md   # passo a passo da montagem
 │   └── software.md   # instalação do Ubuntu Server e do CasaOS
 └── midia/            # fotos da montagem
 ```

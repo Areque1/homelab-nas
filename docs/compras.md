@@ -9,10 +9,10 @@ de comprar. A coluna **Link** fica para preencher com o anúncio usado.
 |---|---|---|
 | Filamento 3D X-full PETG 1 kg, 1,75 mm | aguenta ~75-80 °C e imprime sem impressora fechada | |
 | Filamento Voolt3D PETG 1 kg, 1,75 mm (alternativa) | bom enrolamento e medida estável para os encaixes das paredes | |
-| Conjunto de insertos roscados M3 de 12 mm (150 peças) | fixam placa-mãe, HDs e tampas com parafusos M3; entram com ferro de solda comum | |
+| Conjunto de insertos roscados M3 (150 peças) | o gabinete usa 22, de **M3 × 6 mm com 4,5 mm de diâmetro**; entram com ferro de solda comum | |
 
-Um rolo de 1 kg sobra para o gabinete Mini-ITX com o suporte de dois HDs de
-3,5" (~700 g). **Não use PLA:** ele amolece perto de 55-60 °C e empena com o
+O gabinete ([`../cad/`](../cad/)) gasta cerca de 650 g de PETG claro e 60 g de
+PETG escuro (só a grade frontal). Um rolo de 1 kg da cor principal basta. **Não use PLA:** ele amolece perto de 55-60 °C e empena com o
 calor contínuo dos discos e da placa ligados 24 horas.
 
 ## 2. Placa-mãe, CPU, memória, refrigeração e energia
@@ -20,8 +20,8 @@ calor contínuo dos discos e da placa ligados 24 horas.
 | Item | Por que | Link |
 |---|---|---|
 | Placa-mãe ASRock H81M-ITX | Mini-ITX 17x17 cm, LGA 1150, até 16 GB DDR3 | |
-| Kit upgrade LGA 1150: i5 de 4ª geração + 8 ou 16 GB + cooler (alternativa) | placa, CPU, memória e cooler numa compra só | |
-| Cooler Master i30 | cooler compacto, dá conta do i5 ligado o tempo todo | |
+| Kit Mini-ITX B85 + i5-4670 + 16 GB DDR3 1600 (alternativa, o do vídeo) | placa, CPU e memória por menos de R$ 450 no AliExpress, com estoque no Brasil | |
+| **Cooler Noctua NH-L9i** (versão para LGA 1150/1155/1156) | 37 mm de altura com a ventoinha; cabe com folga nos 54,7 mm livres do gabinete e é silencioso | |
 | RGEEK 1106 PicoPSU DC-ATX 12 V 300 W | substitui a fonte ATX, encaixa direto no conector de 24 pinos | |
 | Fonte chaveada 12 V 20 A 240 W bivolt | sobra corrente na linha de 12 V para a partida de dois HDs ao mesmo tempo | |
 | Plugue P4 macho 5,5x2,5 mm | liga a saída da fonte chaveada à entrada da PicoPSU | |
@@ -30,8 +30,11 @@ Antes de comprar:
 
 - **Kit upgrade:** confirme se a placa do anúncio é **Mini-ITX** (17x17 cm). Se
   for Micro-ATX (24,4x24,4 cm), o gabinete muda de tamanho.
-- **Cooler:** confirme a altura do cooler escolhido e desenhe o gabinete com
-  folga acima dele. O cooler do kit pode bastar.
+- **Cooler:** compre o **NH-L9i** comum, que traz suporte para LGA 1150. O
+  NH-L9i-17xx é só para LGA 1700 e **não serve**. Para um NAS, que passa a
+  maior parte do tempo parado, ele dá conta do i5 (84 W). Em uso pesado e
+  contínuo, ele trabalha perto do limite. Um cooler mais alto, de até ~47 mm,
+  também cabe no gabinete.
 - **PicoPSU:** a placa precisa do conector de 24 pinos **e** do P4 de 4 pinos
   da CPU; confira se o modelo traz o cabo do P4 e quantos cabos SATA de energia
   ele tem. Confira também o plugue de entrada (5,5x2,5 mm ou bloco de 4 pinos)
@@ -63,9 +66,24 @@ Antes de comprar:
   fonte de 20 A sobra. Confira quantos conectores SATA de energia a PicoPSU
   tem e use o divisor se faltar.
 
-## Itens que faltam escolher
+## 4. Gabinete: peças e parafusos
 
-- Botão de power de 12 ou 16 mm (contato momentâneo, NA).
-- Divisor (splitter) de energia SATA, se a PicoPSU tiver menos saídas que discos.
-- Ventoinha de 80 ou 120 mm, 12 V, soprando nos HDs.
-- Parafusos M3 de comprimentos variados (6, 8, 10 e 12 mm).
+Para montar o gabinete de [`../cad/`](../cad/) (passo a passo em
+[`montagem.md`](montagem.md)):
+
+| Item | Qtd | Onde vai | Link |
+|---|:---:|---|---|
+| Ventoinha 92 × 92 × 25 mm, 12 V, 4 pinos PWM (ex.: Noctua NF-A9 PWM) | 1 | atrás da grade, puxando ar para os HDs | |
+| Botão metálico de 12 mm, contato momentâneo (volta sozinho), com fios | 1 | grade frontal → pinos PWR_SW | |
+| Jack DC fêmea de painel 5,5 × 2,5 mm (furo de 11 a 12 mm) | 1 | traseira → entrada da PicoPSU | |
+| Cabos SATA de dados com um conector em 90° | 3 | 2 HDs + SSD | |
+| Divisor (splitter) de energia SATA | 1 | se a PicoPSU tiver menos de 3 saídas SATA | |
+| Espaçador de latão M3 × 6 mm, macho-fêmea | 4 | placa-mãe na bandeja | |
+| Porca M3 | 4 | trava dos espaçadores, embutida na bandeja | |
+| Parafuso M3 × 5 com arruela (ou os que vêm com a placa) | 4 | placa-mãe nos espaçadores | |
+| Parafuso M3 × 8 escareado | 18 | tampas (8), grade (4), fundo (4) e traseira (2) da bandeja | |
+| Parafuso M3 × 30 + arruela | 4 | ventoinha | |
+| Parafuso M3 × 6 cabeça panela | 4 | SSD na bandeja | |
+| Parafuso 6-32 × 1/4" (parafuso padrão de HD) | 8 | HDs nos trilhos | |
+| Pé de borracha adesivo, 10 a 11 mm | 4 | rebaixos do fundo | |
+| Espelho de I/O metálico | 1 | vem com a placa-mãe; encaixa na traseira | |
