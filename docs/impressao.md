@@ -24,14 +24,31 @@ Parta do perfil de PETG da Ender-3 V3 KE no Creality Print e ajuste:
 | Ordem | Peça | Cor | Observação |
 |---|---|---|---|
 | 1 | `grade-frontal.stl` | escura | menor peça: serve para testar o furo do botão, os insertos e a ventoinha |
-| 2 | `bandeja.stl` | qualquer | antes de imprimir, confira os furos da placa (ver [`montagem.md`](montagem.md)) |
+| 2 | `bandeja.stl` | escura (fica escondida) | antes de imprimir, confira os furos da placa (ver [`montagem.md`](montagem.md)) |
 | 3 | `casca-frente.stl` | clara | a face da frente fica na mesa |
 | 4 | `casca-tras.stl` | clara | confira a posição do I/O antes (ver [`montagem.md`](montagem.md)) |
 | 5 | `tampa-esquerda.stl` | clara | lado dos HDs, fechada |
 | 6 | `tampa-direita.stl` | clara | lado do cooler, com rasgos de ventilação |
 
-Filamento: cerca de 650 g de PETG claro e 60 g de PETG escuro. Um rolo de 1 kg
-da cor principal basta.
+## Filamento
+
+Estimativa a partir do volume das peças. As paredes de 3 mm saem quase maciças,
+então o preenchimento muda pouco o total. O Creality Print mostra o valor exato
+ao fatiar.
+
+| Peça | Cor | PETG |
+|---|---|---:|
+| `casca-frente.stl` | clara | ~165 g |
+| `casca-tras.stl` | clara | ~195 g |
+| `tampa-esquerda.stl` | clara | ~115 g |
+| `tampa-direita.stl` | clara | ~95 g |
+| `grade-frontal.stl` | escura | ~55 g |
+| `bandeja.stl` | escura | ~220 g |
+| **Total** | | **~845 g** (~570 g claro + ~275 g escuro) |
+
+Com a bandeja na cor escura, um rolo de 1 kg de cada cor sobra para reimprimir
+qualquer peça que falhar. Imprimindo tudo numa cor só, o rolo de 1 kg fica no
+limite (~150 g de sobra).
 
 ## Insertos roscados
 

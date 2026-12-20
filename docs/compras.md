@@ -11,8 +11,9 @@ de comprar. A coluna **Link** fica para preencher com o anúncio usado.
 | Filamento Voolt3D PETG 1 kg, 1,75 mm (alternativa) | bom enrolamento e medida estável para os encaixes das paredes | |
 | Conjunto de insertos roscados M3 (150 peças) | o gabinete usa 22, de **M3 × 6 mm com 4,5 mm de diâmetro**; entram com ferro de solda comum | |
 
-O gabinete ([`../cad/`](../cad/)) gasta cerca de 650 g de PETG claro e 60 g de
-PETG escuro (só a grade frontal). Um rolo de 1 kg da cor principal basta. **Não use PLA:** ele amolece perto de 55-60 °C e empena com o
+O gabinete ([`../cad/`](../cad/)) gasta cerca de **850 g de PETG**: ~600 g
+claro (cascas e tampas) e ~250 g escuro (grade e bandeja). Compre 1 kg de cada
+cor; com as sobras dá para reimprimir uma peça que falhar. **Não use PLA:** ele amolece perto de 55-60 °C e empena com o
 calor contínuo dos discos e da placa ligados 24 horas.
 
 ## 2. Placa-mãe, CPU, memória, refrigeração e energia

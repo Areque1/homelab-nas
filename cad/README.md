@@ -29,7 +29,7 @@ modificar nem redistribuir.
 | `tampa-esquerda.stl` (lado dos HDs, fechada) | 172 × 198 × 3 | clara |
 | `tampa-direita.stl` (lado do cooler, ventilada) | 172 × 198 × 3 | clara |
 | `grade-frontal.stl` | 126 × 180 × 12 | escura |
-| `bandeja.stl` (placa-mãe, HDs e SSD) | 186 × 175 × 65 | qualquer |
+| `bandeja.stl` (placa-mãe, HDs e SSD) | 186 × 175 × 65 | escura (fica escondida) |
 
 ![Peças na posição de impressão](previas/pecas.png)
 

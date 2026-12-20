@@ -63,7 +63,7 @@ podem ir nas SATA2 sem perder velocidade.
 | **Fonte externa** | Fonte chaveada 12 V | 20 A / 240 W bivolt + plugue P4 5,5x2,5 mm | 1 |
 | **Disco do sistema** | SSD SATA 2,5" | 120 GB | 1 |
 | **Discos de dados** | HD 3,5" SATA CMR (NAS / enterprise) | 4 TB (1 na fase 1, 1 na fase 2) | 2 |
-| **Filamento** | PETG 1,75 mm | ~650 g claro + ~60 g escuro | 1 rolo + sobra |
+| **Filamento** | PETG 1,75 mm | ~850 g no total (~600 g claro + ~250 g escuro) | 1 rolo de cada cor |
 | **Fixação** | 22 insertos M3 × 6 + parafusos M3 e 6-32 | lista completa em `docs/compras.md` | 1 kit |
 | **Acessórios** | Botão de 12 mm, jack DC de painel, cabos SATA em 90° | | 1 |
 
