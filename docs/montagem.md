@@ -67,14 +67,39 @@ Com a placa-mãe na mão:
    dentro. Solde no jack um pedaço curto de fio 1,5 mm² com um plugue P4 macho
    na outra ponta e encaixe na entrada da PicoPSU. Confira a polaridade com o
    multímetro antes de ligar: **positivo no pino central** nas duas pontas. Na
-   fonte chaveada, ligue o fio paralelo nos bornes V+ e V− e ponha o outro
+   fonte chaveada, ligue o cabo PP 2 × 1,5 mm² nos bornes V+ e V− e ponha o outro
    plugue P4 macho na ponta.
 6. Coloque as tampas: a fechada do lado dos HDs (esquerda, vendo de frente) e a
    ventilada do lado da placa (direita). Cada uma leva 4 parafusos M3 × 8
    escareados nos cantos.
 7. Cole os 4 pés de borracha nos rebaixos do fundo.
 
-## 5. Primeira ligação
+## 5. Capa da fonte
+
+![Capa da fonte](../cad/previas/capa-fonte.png)
+
+Faça isto com a fonte **desligada da tomada**.
+
+1. Coloque os insertos nas 4 colunas da luva (`fonte-capa`) e nas 2 colunas da
+   tampa dos bornes (`fonte-bornes`).
+2. Monte os prensa-cabos na tampa dos bornes: o PG9 (cabo de força) e o PG11
+   (cabo de 12 V), com a porca por dentro.
+3. Passe os cabos pelos prensa-cabos e ligue nos bornes da fonte:
+   - **cabo de força:** fase e neutro em L e N, e o **fio terra no borne ⏚**;
+   - **cabo de 12 V:** positivo em V+ e negativo em V−.
+   Confira se a chave 127/220 V da fonte (se houver) está na tensão da sua
+   tomada. Aperte os prensa-cabos: puxando o cabo, ele não pode mexer nos
+   bornes.
+4. Apoie a fonte sobre os dois pés, com os bornes para o lado do pé maior. O
+   batente do pé maior encosta na ponta dos bornes.
+5. Encaixe a lingueta da tampa dos bornes na luva e desça as duas juntas sobre a
+   fonte. As colunas laterais centralizam a fonte.
+6. Por baixo, aperte os 6 parafusos M3 × 8 escareados (4 no pé maior, 2 no pé
+   menor) e cole os 4 pés de borracha.
+7. Deixe a capa num lugar com ar em volta: o ar entra por baixo e sai pelos
+   rasgos de cima e pela abertura da ponta. Não cubra o topo.
+
+## 6. Primeira ligação
 
 - [ ] Primeiro teste com as tampas abertas: o ventilador da frente gira, a placa
   liga pelo botão e a BIOS mostra o SSD e os 2 HDs.

@@ -19,6 +19,7 @@ modificar nem redistribuir.
 | Arquivo | O que é |
 |---|---|
 | [`gabinete.py`](gabinete.py) | modelo paramétrico: gera os STL e confere encaixes e colisões |
+| [`capa_fonte.py`](capa_fonte.py) | capa da fonte chaveada de 12 V, no mesmo esquema |
 | [`stl/`](stl/) | peças prontas, já na posição de impressão |
 | [`previas/`](previas/) | imagens geradas a partir do modelo |
 
@@ -98,6 +99,34 @@ Parâmetros que você pode precisar ajustar, no topo do `gabinete.py`:
 A posição exata do I/O varia um pouco de placa para placa. Antes de imprimir a
 casca de trás, confira com a placa na mão (ver
 [`../docs/montagem.md`](../docs/montagem.md)).
+
+## Capa da fonte chaveada
+
+O [`capa_fonte.py`](capa_fonte.py) gera a capa da fonte de 12 V, no mesmo visual
+do gabinete. É uma luva que cobre o topo e as laterais da fonte, mais uma tampa
+na ponta dos bornes com furos para prensa-cabos PG9 (força) e PG11 (12 V), e
+dois pés. O ar entra por baixo, entre os pés, e sai pelos rasgos do topo e pela
+abertura da outra ponta.
+
+![Capa da fonte](previas/capa-fonte.png)
+
+| Peça | Tamanho na mesa (mm) | PETG |
+|---|---|---:|
+| `fonte-capa.stl` | 219 × 136 × 57 | ~160 g |
+| `fonte-bornes.stl` | 57 × 136 × 35 | ~50 g |
+| `fonte-pe-bornes.stl` | 54 × 136 × 7 | ~25 g |
+| `fonte-pe.stl` | 23 × 136 × 3 | ~10 g |
+
+Montada, a capa mede 249 × 136 × 60 mm. Ela foi feita para uma fonte de
+**215 × 115 × 50 mm** com os bornes numa das pontas. Meça a sua e ajuste
+`FONTE_C`, `FONTE_L` e `FONTE_A` antes de gerar:
+
+```bash
+.venv/bin/python cad/capa_fonte.py
+```
+
+O script confere se as peças cabem na mesa, se a fonte e as porcas dos
+prensa-cabos não colidem com a capa e se há parede em volta dos 6 insertos.
 
 ## Alternativa com licença aberta
 

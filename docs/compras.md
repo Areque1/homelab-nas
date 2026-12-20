@@ -9,7 +9,7 @@ de comprar. A coluna **Link** fica para preencher com o anúncio usado.
 |---|---|---|
 | Filamento 3D X-full PETG 1 kg, 1,75 mm | aguenta ~75-80 °C e imprime sem impressora fechada | |
 | Filamento Voolt3D PETG 1 kg, 1,75 mm (alternativa) | bom enrolamento e medida estável para os encaixes das paredes | |
-| Conjunto de insertos roscados M3 (150 peças) | o gabinete usa 22, de **M3 × 6 mm com 4,5 mm de diâmetro**; entram com ferro de solda comum | |
+| Conjunto de insertos roscados M3 (150 peças) | o gabinete e a capa da fonte usam 28, de **M3 × 6 mm com 4,5 mm de diâmetro**; entram com ferro de solda comum | |
 
 O gabinete ([`../cad/`](../cad/)) gasta cerca de **850 g de PETG branco**.
 Compre **2 rolos de 1 kg** da mesma marca e cor: um rolo só deixa ~150 g de
@@ -30,7 +30,7 @@ discos e da placa ligados 24 horas.
 | RGEEK 1106 PicoPSU DC-ATX 12 V 300 W | substitui a fonte ATX, encaixa direto no conector de 24 pinos | |
 | Fonte chaveada 12 V 20 A 240 W bivolt | sobra corrente na linha de 12 V para a partida de dois HDs ao mesmo tempo | |
 | Plugue P4 macho 5,5x2,5 mm (2 unidades) | um no cabo da fonte (entra no jack da traseira), outro no cabo interno até a PicoPSU | |
-| Fio paralelo 2 × 1,5 mm² (~2 m) e cabo de força com 3 pinos (com terra) | ligação da fonte chaveada; fio fino esquenta nos picos de ~10 A | |
+| Cabo PP 2 × 1,5 mm² (~2 m) e cabo de força com 3 pinos (com terra) | ligação da fonte chaveada; cabo redondo para o prensa-cabo vedar, e fio fino esquenta nos picos de ~10 A | |
 
 Antes de comprar:
 
@@ -48,8 +48,11 @@ Antes de comprar:
   ele tem. Confira também o plugue de entrada (5,5x2,5 mm ou bloco de 4 pinos)
   antes de comprar o plugue da fonte.
 - **Fonte chaveada:** é de caixa aberta, com borne de 127/220 V exposto. Ela
-  fica fora do gabinete principal, numa capa fechada, com terra ligado. A capa
-  ainda não foi desenhada (ver o Estado no [`README`](../README.md)).
+  fica fora do gabinete principal, dentro da capa impressa
+  ([`../cad/`](../cad/)), com terra ligado. A capa foi desenhada para uma fonte
+  de **215 × 115 × 50 mm com os bornes numa das pontas**, o formato mais comum da
+  fonte de 12 V 20 A. Confira as medidas do anúncio; se forem outras, a capa é
+  gerada de novo com as medidas certas.
 - **Consumo:** parado, o NAS puxa uns 25-35 W (~3 A em 12 V). Nos picos (CPU no
   máximo + HDs girando) chega perto de 120 W (~10 A). Fios, plugues e o jack da
   traseira precisam aguentar esses 10 A.
@@ -98,6 +101,15 @@ Para montar o gabinete de [`../cad/`](../cad/) (passo a passo em
 | Parafuso 6-32 × 1/4" (parafuso padrão de HD) | 8 | HDs nos trilhos | |
 | Pé de borracha adesivo, 10 a 11 mm | 4 | rebaixos do fundo | |
 | Espelho de I/O metálico | 1 | vem com a placa-mãe; encaixa na traseira | |
+
+Capa da fonte chaveada:
+
+| Item | Qtd | Onde vai | Link |
+|---|:---:|---|---|
+| Prensa-cabo PG9 (cabos de 4 a 8 mm) | 1 | entrada do cabo de força | |
+| Prensa-cabo PG11 (cabos de 5 a 10 mm) | 1 | saída do cabo de 12 V | |
+| Parafuso M3 × 8 escareado | 6 | pés da capa (insertos já contados acima) | |
+| Pé de borracha adesivo, 10 a 11 mm | 4 | rebaixos dos pés da capa | |
 
 ## 5. Para a instalação (pode ser emprestado)
 

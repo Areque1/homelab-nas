@@ -24,7 +24,7 @@ Vídeo de referência (inspiração do visual do gabinete):
 - [ ] Conferir furos, I/O e altura do cooler com a placa na mão → [`docs/montagem.md`](docs/montagem.md)
 - [ ] Impressão → [`docs/impressao.md`](docs/impressao.md)
 - [ ] Montagem → [`docs/montagem.md`](docs/montagem.md)
-- [ ] Capa fechada para a fonte chaveada de 12 V (ainda não desenhada)
+- [x] Capa para a fonte chaveada de 12 V → [`cad/`](cad/) (confirmar as medidas da fonte antes de imprimir)
 - [ ] Instalação do Ubuntu Server e do CasaOS → [`docs/software.md`](docs/software.md)
 - [ ] Fase 2: segundo HD e união dos discos
 
@@ -64,8 +64,8 @@ podem ir nas SATA2 sem perder velocidade.
 | **Fonte externa** | Fonte chaveada 12 V | 20 A / 240 W bivolt + plugue P4 5,5x2,5 mm | 1 |
 | **Disco do sistema** | SSD SATA 2,5" | 120 GB | 1 |
 | **Discos de dados** | HD 3,5" SATA CMR (NAS / enterprise) | 4 TB (1 na fase 1, 1 na fase 2) | 2 |
-| **Filamento** | PETG 1,75 mm | ~850 g, tudo branco | 2 rolos de 1 kg |
-| **Fixação** | 22 insertos M3 × 6 + parafusos M3 e 6-32 | lista completa em `docs/compras.md` | 1 kit |
+| **Filamento** | PETG 1,75 mm | ~1,1 kg com a capa da fonte, tudo branco | 2 rolos de 1 kg |
+| **Fixação** | 28 insertos M3 × 6 + parafusos M3 e 6-32 | lista completa em `docs/compras.md` | 1 kit |
 | **Acessórios** | Botão de 12 mm, jack DC de painel, cabos SATA em 90° | | 1 |
 
 Modelos, lojas e observações de cada peça: [`docs/compras.md`](docs/compras.md).
@@ -90,6 +90,7 @@ homelab-nas/
 ├── cad/
 │   ├── gabinete.py   # modelo paramétrico do gabinete (gera os STL e confere encaixes)
 │   ├── stl/          # peças prontas para imprimir
+│   ├── capa_fonte.py # capa da fonte chaveada de 12 V
 │   └── previas/      # imagens do gabinete
 ├── docs/
 │   ├── compras.md    # peças, lojas e cuidados na compra

@@ -51,9 +51,28 @@ para reimprimir qualquer peça que falhar. Imprima as peças visíveis (cascas,
 tampas e grade) do mesmo rolo, ou de rolos do mesmo lote: brancos de lotes
 diferentes podem ter tons um pouco diferentes.
 
+## Capa da fonte
+
+Também em PETG branco, sem suporte. Gera pelo `cad/capa_fonte.py`.
+
+| Peça | Tamanho na mesa (mm) | PETG | Observação |
+|---|---|---:|---|
+| `fonte-capa.stl` | 219 × 136 × 57 | ~160 g | topo na mesa; usa quase a mesa inteira (219 de 220 mm) |
+| `fonte-bornes.stl` | 57 × 136 × 35 | ~50 g | parede dos prensa-cabos na mesa |
+| `fonte-pe-bornes.stl` | 54 × 136 × 7 | ~25 g | |
+| `fonte-pe.stl` | 23 × 136 × 3 | ~10 g | |
+
+Total do projeto com a capa: **~1,1 kg**. Os 2 rolos de 1 kg continuam dando,
+com ~900 g de sobra.
+
+Antes de imprimir a capa, **meça a fonte** (comprimento sem os bornes, largura e
+altura) e ajuste `FONTE_C`, `FONTE_L` e `FONTE_A` no início do
+[`../cad/capa_fonte.py`](../cad/capa_fonte.py). Uma fonte com mais de 216 mm de
+comprimento não cabe na mesa da Ender-3 V3 KE; o script avisa.
+
 ## Insertos roscados
 
-São 22 insertos M3 (4,5 mm de diâmetro × 6 mm), nos furos de 4,0 mm:
+São 28 insertos M3 (4,5 mm de diâmetro × 6 mm), nos furos de 4,0 mm:
 
 | Onde | Quantos |
 |---|---|
@@ -61,6 +80,7 @@ São 22 insertos M3 (4,5 mm de diâmetro × 6 mm), nos furos de 4,0 mm:
 | Orelhas laterais da grade (fixação na casca) | 4 |
 | Torres da grade (ventoinha) | 4 |
 | Bandeja: 4 abas no fundo e 2 nervuras atrás | 6 |
+| Capa da fonte: colunas da luva (4) e da tampa dos bornes (2) | 6 |
 
 Como colocar:
 
