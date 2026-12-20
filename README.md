@@ -9,7 +9,7 @@ impresso em PETG, alimentação por PicoPSU com fonte externa de 12 V e
 | Plataforma | Mini-ITX LGA 1150 (H81/B85) + Core i5 de 4ª geração |
 | Memória | 16 GB DDR3 (2x 8 GB, dual channel) |
 | Sistema | SSD SATA de 120 GB, separado dos dados |
-| Dados | 2 TB na fase 1, 4 TB na fase 2 (2x HD 3,5" de 2 TB) |
+| Dados | 4 TB na fase 1, 8 TB na fase 2 (2x HD 3,5" de 4 TB, CMR) |
 | Energia | PicoPSU 12 V + fonte chaveada externa 12 V / 20 A |
 | Gabinete | PETG impresso, ~700 g de filamento |
 
@@ -29,14 +29,25 @@ Vídeo de referência:
 
 - **Sistema e containers:** 1x SSD SATA 120 GB. O Ubuntu, o CasaOS e os dados
   dos containers ficam aqui; se o sistema quebrar, os HDs não são tocados.
-- **Dados, fase 1:** 1x HD 3,5" de 2 TB.
-- **Dados, fase 2:** +1x HD 3,5" de 2 TB. Os dois discos aparecem como uma pasta
-  só de 4 TB pelo MergerFS (recurso de "unir armazenamento" do CasaOS), sem
+- **Dados, fase 1:** 1x HD 3,5" de 4 TB.
+- **Dados, fase 2:** +1x HD 3,5" de 4 TB. Os dois discos aparecem como uma pasta
+  só de 8 TB pelo MergerFS (recurso de "unir armazenamento" do CasaOS), sem
   formatar o primeiro disco.
 
 > **MergerFS não é RAID nem backup.** Ele só junta os discos numa pasta. Se um
 > HD morrer, os arquivos que estavam nele se perdem (os do outro continuam). O
 > que não pode ser perdido precisa de cópia em outro lugar.
+>
+> Alternativa: usar o segundo HD como cópia do primeiro (rsync agendado ou
+> RAID 1). O espaço útil fica em 4 TB, mas os dados sobrevivem à falha de um
+> disco.
+
+Os HDs precisam ser **CMR**. Muitos discos baratos de 4 TB (Seagate Barracuda,
+WD Blue, WD Red sem "Plus") usam SMR, que fica muito lento em gravações longas
+e não serve para NAS.
+
+A placa tem 4 portas SATA (2 SATA3 e 2 SATA2): o SSD vai numa SATA3 e os HDs
+podem ir nas SATA2 sem perder velocidade.
 
 ## Lista de materiais (resumo)
 
@@ -49,7 +60,7 @@ Vídeo de referência:
 | **Fonte interna** | PicoPSU DC-ATX | 12 V, 24 pinos + P4 de 4 pinos da CPU | 1 |
 | **Fonte externa** | Fonte chaveada 12 V | 20 A / 240 W bivolt + plugue P4 5,5x2,5 mm | 1 |
 | **Disco do sistema** | SSD SATA 2,5" | 120 GB | 1 |
-| **Disco de dados** | HD 3,5" SATA (NAS / enterprise) | 2 TB (fase 2: mais 1) | 1 |
+| **Discos de dados** | HD 3,5" SATA CMR (NAS / enterprise) | 4 TB (1 na fase 1, 1 na fase 2) | 2 |
 | **Filamento** | PETG 1,75 mm | aguenta ~75-80 °C | ~700 g |
 | **Fixação** | Insertos roscados M3 + parafusos M3 | latão, inserção com ferro de solda | 1 kit |
 | **Acessórios** | Botão de power + divisor de energia SATA | botão 12 ou 16 mm | 1 |

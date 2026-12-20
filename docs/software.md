@@ -26,7 +26,7 @@ rede.
 
 ## 3. HDs
 
-- **Fase 1:** formate o HD de 2 TB (ext4) e monte pelo painel do CasaOS, em
+- **Fase 1:** formate o HD de 4 TB (GPT, ext4) e monte pelo painel do CasaOS, em
   Armazenamento.
 - **Fase 2:** coloque o segundo HD e use a opção de unir armazenamento
   (MergerFS) do CasaOS. O primeiro disco não é formatado.

@@ -45,12 +45,23 @@ Antes de comprar:
 | Item | Por que | Link |
 |---|---|---|
 | SSD 120 GB SATA 2,5" Hawking | separa Ubuntu Server, CasaOS e containers dos arquivos; vendido com retirada na Truedata (Av. Djalma Batista, Manaus) | |
-| HD Seagate Exos 7E10 2 TB 3,5" SATA | linha enterprise, feito para ficar ligado 24/7 | |
-| HD Toshiba S300 Surveillance 2 TB 5400 RPM (alternativa) | 5400 RPM: menos calor, menos ruído e menos consumo na PicoPSU; tem sensor de vibração | |
+| 2x HD Seagate Exos 7E10 4 TB 3,5" SATA (CMR) | linha enterprise, feito para ficar ligado 24/7 | |
+| 2x HD Seagate IronWolf 4 TB ou WD Red Plus 4 TB (alternativa, CMR) | linha NAS de 5400 RPM: menos calor, menos ruído e menos consumo na PicoPSU | |
 
-Escolha um dos dois HDs para a fase 1. O Exos gira a 7200 RPM: é mais rápido,
-mas esquenta e faz mais barulho; o S300 combina melhor com um gabinete fechado
-de PETG e uma fonte pequena.
+Compre um HD na fase 1 e o segundo na fase 2, de preferência o mesmo modelo.
+O Exos gira a 7200 RPM: é mais rápido, mas esquenta e faz mais barulho; os de
+5400 RPM combinam melhor com um gabinete fechado de PETG e uma fonte pequena.
+
+Antes de comprar:
+
+- **CMR, não SMR:** confira o modelo exato na ficha do fabricante. Seagate
+  Barracuda, WD Blue e WD Red (sem "Plus") de 4 TB costumam ser SMR, que fica
+  muito lento em gravações longas e não serve para NAS.
+- **Portas SATA:** a ASRock H81M-ITX tem 2 SATA3 e 2 SATA2. SSD na SATA3; os
+  HDs podem ir nas SATA2 sem perda. Se a placa vier no kit, conte as portas.
+- **Energia:** cada HD puxa ~2 A no 12 V ao começar a girar (~5 A os dois); a
+  fonte de 20 A sobra. Confira quantos conectores SATA de energia a PicoPSU
+  tem e use o divisor se faltar.
 
 ## Itens que faltam escolher
 
