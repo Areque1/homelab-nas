@@ -2,7 +2,8 @@
 
 As peças estão em [`../cad/stl/`](../cad/stl/), já giradas na posição de
 impressão: é só abrir no fatiador (Creality Print ou OrcaSlicer). **Nenhuma peça
-precisa de suporte nem de brim.**
+precisa de suporte nem de brim.** As duas cascas ocupam 216 dos 220 mm da mesa:
+desligue o brim e a saia (skirt), centralize a peça e confira os limites no fatiador.
 
 ## Configuração
 
@@ -29,6 +30,8 @@ Parta do perfil de PETG da Ender-3 V3 KE no Creality Print e ajuste:
 | 4 | `casca-tras.stl` | confira a posição do I/O antes (ver [`montagem.md`](montagem.md)) |
 | 5 | `tampa-esquerda.stl` | lado dos HDs, fechada |
 | 6 | `tampa-direita.stl` | lado do cooler, com rasgos de ventilação |
+| 7 | `pci-espelho-cego.stl` | fecha a abertura do PCIe por enquanto |
+| 8 | `pci-suporte.stl` | só quando for instalar a placa de rede |
 
 ## Filamento
 
@@ -38,13 +41,14 @@ ao fatiar.
 
 | Peça | PETG |
 |---|---:|
-| `casca-frente.stl` | ~165 g |
-| `casca-tras.stl` | ~195 g |
-| `tampa-esquerda.stl` | ~115 g |
-| `tampa-direita.stl` | ~95 g |
-| `grade-frontal.stl` | ~55 g |
-| `bandeja.stl` | ~220 g |
-| **Total** | **~845 g** |
+| `casca-frente.stl` | ~195 g |
+| `casca-tras.stl` | ~250 g |
+| `tampa-esquerda.stl` | ~130 g |
+| `tampa-direita.stl` | ~105 g |
+| `grade-frontal.stl` | ~75 g |
+| `bandeja.stl` | ~240 g |
+| `pci-espelho-cego.stl` e `pci-suporte.stl` | ~10 g |
+| **Total** | **~1.005 g** |
 
 Todas as peças saem em **PETG branco**. Com 2 rolos de 1 kg sobra filamento
 para reimprimir qualquer peça que falhar. Imprima as peças visíveis (cascas,
@@ -62,8 +66,8 @@ Também em PETG branco, sem suporte. Gera pelo `cad/capa_fonte.py`.
 | `fonte-pe-bornes.stl` | 54 × 136 × 7 | ~25 g | |
 | `fonte-pe.stl` | 23 × 136 × 3 | ~10 g | |
 
-Total do projeto com a capa: **~1,1 kg**. Os 2 rolos de 1 kg continuam dando,
-com ~900 g de sobra.
+Total do projeto com a capa: **~1,3 kg**. Os 2 rolos de 1 kg continuam dando,
+com ~750 g de sobra.
 
 Antes de imprimir a capa, **meça a fonte** (comprimento sem os bornes, largura e
 altura) e ajuste `FONTE_C`, `FONTE_L` e `FONTE_A` no início do
@@ -72,7 +76,7 @@ comprimento não cabe na mesa da Ender-3 V3 KE; o script avisa.
 
 ## Insertos roscados
 
-São 28 insertos M3 (4,5 mm de diâmetro × 6 mm), nos furos de 4,0 mm:
+São 31 insertos M3 (4,5 mm de diâmetro × 6 mm), nos furos de 4,0 mm:
 
 | Onde | Quantos |
 |---|---|
@@ -80,6 +84,8 @@ São 28 insertos M3 (4,5 mm de diâmetro × 6 mm), nos furos de 4,0 mm:
 | Orelhas laterais da grade (fixação na casca) | 4 |
 | Torres da grade (ventoinha) | 4 |
 | Bandeja: 4 abas no fundo e 2 nervuras atrás | 6 |
+| Traseira: espelho cego ou suporte do PCIe (por fora) | 2 |
+| Suporte do PCIe: aba da placa de rede | 1 |
 | Capa da fonte: colunas da luva (4) e da tampa dos bornes (2) | 6 |
 
 Como colocar:

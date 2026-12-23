@@ -1,17 +1,17 @@
 # Homelab NAS caseiro (gabinete impresso em 3D + CasaOS)
 
-Servidor NAS e homelab compacto: placa Intel Mini-ITX de 4ª geração, gabinete
-impresso em PETG, alimentação por PicoPSU com fonte externa de 12 V e
-**Ubuntu Server + CasaOS** para gerenciar arquivos, mídia e containers.
+Servidor NAS e homelab compacto: Core i5 de 3ª geração numa placa Micro-ATX
+curta, gabinete impresso em PETG, alimentação por PicoPSU com fonte externa de
+12 V e **Ubuntu Server + CasaOS** para gerenciar arquivos, mídia e containers.
 
 | Meta | Valor |
 |---|---|
-| Plataforma | Mini-ITX LGA 1150 (H81/B85) + Core i5 de 4ª geração |
-| Memória | 16 GB DDR3 (2x 8 GB, dual channel) |
+| Plataforma | TGT H61-T (LGA 1155, 170 × 190 mm) + Core i5-3470 |
+| Memória | 12 GB DDR3 (8 GB + 4 GB) |
 | Sistema | SSD SATA de 120 GB, separado dos dados |
 | Dados | 4 TB na fase 1, 8 TB na fase 2 (2x HD 3,5" de 4 TB, CMR) |
 | Energia | PicoPSU 12 V + fonte chaveada externa 12 V / 20 A |
-| Gabinete | desenho próprio impresso em PETG, 138 × 214 × 192 mm (5,7 L) → [`cad/`](cad/) |
+| Gabinete | desenho próprio impresso em PETG, 168 × 214 × 216 mm (7,8 L) → [`cad/`](cad/) |
 
 Vídeo de referência (inspiração do visual do gabinete):
 <https://www.youtube.com/watch?v=0SWVslcWwMs>
@@ -19,9 +19,10 @@ Vídeo de referência (inspiração do visual do gabinete):
 ## Estado
 
 - [x] Escolha das peças → [`docs/compras.md`](docs/compras.md)
-- [ ] Compra das peças
-- [x] Gabinete para 2 HDs, no visual do vídeo → [`cad/`](cad/) (STL prontos para a Ender-3 V3 KE)
-- [ ] Conferir furos, I/O e altura do cooler com a placa na mão → [`docs/montagem.md`](docs/montagem.md)
+- [x] Compra da placa-mãe, do processador, do cooler e da memória
+- [ ] Compra das demais peças
+- [x] Gabinete para 2 HDs e a placa TGT H61-T, no visual do vídeo → [`cad/`](cad/) (STL prontos para a Ender-3 V3 KE)
+- [ ] Conferir furos, I/O, slot PCIe e altura do cooler com a placa na mão → [`docs/montagem.md`](docs/montagem.md)
 - [ ] Impressão → [`docs/impressao.md`](docs/impressao.md)
 - [ ] Montagem → [`docs/montagem.md`](docs/montagem.md)
 - [x] Capa para a fonte chaveada de 12 V → [`cad/`](cad/) (confirmar as medidas da fonte antes de imprimir)
@@ -49,23 +50,23 @@ Os HDs precisam ser **CMR**. Muitos discos baratos de 4 TB (Seagate Barracuda,
 WD Blue, WD Red sem "Plus") usam SMR, que fica muito lento em gravações longas
 e não serve para NAS.
 
-A placa tem 4 portas SATA (2 SATA3 e 2 SATA2): o SSD vai numa SATA3 e os HDs
-podem ir nas SATA2 sem perder velocidade.
+A placa tem 4 portas SATA, todas SATA 2.0 segundo o manual (~280 MB/s na
+prática). Não limita os HDs, e para o sistema o SSD continua rápido o bastante.
 
 ## Lista de materiais (resumo)
 
 | Categoria | Componente | Especificação | Qtd |
 | :--- | :--- | :--- | :---: |
-| **Placa-mãe** | Mini-ITX LGA 1150 (H81 / B85) | 17x17 cm, pelo menos 3 portas SATA | 1 |
-| **Processador** | Intel Core i5-4570 / i5-4670 | 4 núcleos, vídeo integrado (Quick Sync) | 1 |
-| **Memória** | DDR3 1600 MHz | 2x 8 GB (16 GB dual channel) | 1 kit |
-| **Refrigeração** | Noctua NH-L9i (LGA 1150) + ventoinha de 92 mm | cooler de 37 mm; ventoinha nos HDs | 1 + 1 |
+| **Placa-mãe** | TGT H61-T (LGA 1155, chipset H61) | 170 × 190 mm, 4 SATA, 1 PCIe x16, 1 M.2 | 1 |
+| **Processador** | Intel Core i5-3470 | 4 núcleos, 3,2 a 3,6 GHz, vídeo integrado (Quick Sync) | 1 |
+| **Memória** | DDR3 1600 MHz | 1x 8 GB (TGT Galadius X) + 1x 4 GB | 1 + 1 |
+| **Refrigeração** | Hawin VC-120 + ventoinha de 92 mm | cooler de 68 mm de altura; ventoinha nos HDs | 1 + 1 |
 | **Fonte interna** | PicoPSU DC-ATX | 12 V, 24 pinos + P4 de 4 pinos da CPU | 1 |
 | **Fonte externa** | Fonte chaveada 12 V | 20 A / 240 W bivolt + plugue P4 5,5x2,5 mm | 1 |
 | **Disco do sistema** | SSD SATA 2,5" | 120 GB | 1 |
 | **Discos de dados** | HD 3,5" SATA CMR (NAS / enterprise) | 4 TB (1 na fase 1, 1 na fase 2) | 2 |
-| **Filamento** | PETG 1,75 mm | ~1,1 kg com a capa da fonte, tudo branco | 2 rolos de 1 kg |
-| **Fixação** | 28 insertos M3 × 6 + parafusos M3 e 6-32 | lista completa em `docs/compras.md` | 1 kit |
+| **Filamento** | PETG 1,75 mm | ~1,3 kg com a capa da fonte, tudo branco | 2 rolos de 1 kg |
+| **Fixação** | 31 insertos M3 × 6 + parafusos M3 e 6-32 | lista completa em `docs/compras.md` | 1 kit |
 | **Acessórios** | Botão de 12 mm, jack DC de painel, cabos SATA em 90° | | 1 |
 
 Modelos, lojas e observações de cada peça: [`docs/compras.md`](docs/compras.md).
@@ -74,8 +75,8 @@ Modelos, lojas e observações de cada peça: [`docs/compras.md`](docs/compras.m
 
 1. **Sistema:** Ubuntu Server LTS, sem interface gráfica.
 2. **Painel e apps:** [CasaOS](https://casaos.zimaspace.com/)
-   - **Jellyfin:** servidor de mídia na rede local (usa o Quick Sync do i5 para
-     converter vídeo).
+   - **Jellyfin:** servidor de mídia na rede local. O Quick Sync do i5-3470
+     converte H.264, mas não H.265 (HEVC): ver [`docs/software.md`](docs/software.md).
    - **Samba:** pastas compartilhadas na rede (SMB).
    - **MergerFS:** união dos HDs na fase 2.
    - **Docker:** containers extras (Pi-hole ou AdGuard Home, Tailscale ou WireGuard).

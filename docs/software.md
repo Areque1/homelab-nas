@@ -2,7 +2,7 @@
 
 ## 0. BIOS
 
-Com monitor e teclado ligados, entre na BIOS (tecla F2 ou Del na ASRock) e ajuste:
+Com monitor e teclado ligados, entre na BIOS (normalmente a tecla Del) e ajuste:
 
 | Opção | Valor | Por quê |
 |---|---|---|
@@ -10,7 +10,7 @@ Com monitor e teclado ligados, entre na BIOS (tecla F2 ou Del na ASRock) e ajust
 | SATA Mode | AHCI | padrão para Linux e para os HDs |
 | Primary Graphics Adapter | Onboard | o vídeo integrado continua ativo sem monitor (o Jellyfin usa para converter vídeo) |
 | Boot | SSD primeiro | depois da instalação, tire o pendrive da ordem de boot |
-| Ventoinha do gabinete (CHA_FAN) | modo automático | sobe a rotação com a temperatura |
+| Ventoinha do gabinete (SFAN) | modo automático, se houver | sobe a rotação com a temperatura; o conector é de 3 pinos, sem PWM |
 
 Os nomes das opções mudam um pouco de placa para placa.
 
@@ -55,10 +55,15 @@ Armazenamento do [`README`](../README.md).
 
 | App | Para quê |
 |---|---|
-| Jellyfin | servidor de mídia; ativar a aceleração por hardware Intel Quick Sync (QSV/VA-API) |
+| Jellyfin | servidor de mídia; ativar a aceleração VA-API (ver abaixo) |
 | Samba | pastas compartilhadas na rede (SMB) |
 | Pi-hole ou AdGuard Home | bloqueio de anúncios na rede |
 | Tailscale ou WireGuard | acesso de fora de casa por VPN, sem abrir portas no roteador |
+
+**Jellyfin no i5-3470:** o vídeo integrado (HD Graphics 2500) converte H.264, mas não
+decodifica H.265 (HEVC), VP9 nem AV1. Converter esses formatos fica por conta da CPU,
+que não deve dar conta de 4K. Prefira arquivos H.264 ou aparelhos que toquem o
+formato original, sem conversão. Marque só H.264, MPEG-2 e VC-1 na aceleração.
 
 ## 5. Monitoramento dos discos e da temperatura
 
@@ -72,7 +77,7 @@ sudo smartctl -a /dev/sda       # saúde e temperatura do HD (troque sda por sdb
 Confira de vez em quando:
 
 - **Temperatura dos HDs:** abaixo de 45 °C. Acima disso, aumente a rotação da
-  ventoinha da frente na BIOS.
+  ventoinha da frente na BIOS, se ela permitir.
 - **SMART:** os campos `Reallocated_Sector_Ct`, `Current_Pending_Sector` e
   `Offline_Uncorrectable` devem ficar em 0. Se começarem a subir, o disco está
   falhando: copie os dados e troque.

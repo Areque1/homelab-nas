@@ -10,15 +10,21 @@ peças está em [`compras.md`](compras.md).
 
 Com a placa-mãe na mão:
 
-- [ ] **Furos da placa:** imprima só a `bandeja.stl` (ou meça) e apoie a placa:
-  os 4 furos da placa devem cair sobre os 4 furos da bandeja.
-- [ ] **Altura do cooler e da PicoPSU:** com a PicoPSU encaixada no conector de
-  24 pinos, nenhuma peça pode passar de **52 mm** acima da placa. Se passar, use
-  um adaptador de 24 pinos em 90° ou aumente `W` no `gabinete.py`.
-- [ ] **I/O:** meça a posição das portas traseiras da placa ao longo da borda.
-  O gabinete centraliza a abertura de 158,75 mm na borda de 170 mm da placa. Se
-  a sua placa tiver as portas deslocadas, ajuste `IO_OFFSET_Z` e gere a
-  `casca-tras.stl` de novo.
+- [ ] **Tamanho:** a borda das portas traseiras deve ter 190 mm, e a outra, 170 mm.
+- [ ] **Furos da placa:** meça entre centros: 157,5 mm ao longo das portas e
+  154,9 mm na profundidade. Depois imprima só a `bandeja.stl` e apoie a placa: os 4
+  furos devem cair sobre os 4 furos da bandeja.
+- [ ] **Slot PCIe:** meça da borda da placa do lado da CPU (a oposta ao slot) até o
+  centro do slot. O modelo usa **182,6 mm**. Se der mais de 1 mm de diferença,
+  ajuste `SLOT_U` no `gabinete.py` e gere os STL de novo.
+- [ ] **Altura do cooler:** até 68 mm acima da placa, montado. Até 80 mm cabe, mas
+  com pouco espaço para o ar entrar.
+- [ ] **Memória:** confira se os pentes cabem embaixo do cooler, que avança sobre
+  parte dos slots. O modelo não confere isso.
+- [ ] **PicoPSU:** encaixada no conector de 24 pinos, ela não pode passar de 52 mm
+  acima da placa nem encostar no cooler.
+- [ ] **I/O:** encaixe o espelho metálico nas portas e veja se ele começa ~2,4 mm
+  além da borda da placa do lado da CPU. Se não, ajuste `IO_OFFSET_Z`.
 
 ## 1. Grade frontal
 
@@ -50,8 +56,11 @@ Com a placa-mãe na mão:
 2. Encaixe o espelho de I/O metálico por dentro da casca de trás.
 3. Parafuse a placa nos espaçadores (4 parafusos M3 com arruela).
 4. Encaixe a PicoPSU no conector de 24 pinos e ligue o cabo de 4 pinos da CPU.
-5. Ligue os cabos SATA na placa, a ventoinha num conector de ventoinha da placa
+5. Ligue os cabos SATA na placa, a ventoinha da frente no conector **SFAN**, o
+   cooler no **CFAN**
    e o botão nos pinos **PWR_SW** do painel frontal.
+6. Sem placa de rede, feche a abertura do PCIe com o `pci-espelho-cego`, por fora,
+   com 2 parafusos M3 × 8.
 
 ## 4. Fechar o gabinete
 
@@ -60,7 +69,7 @@ Com a placa-mãe na mão:
    pela aba lateral. Eles ficam escondidos sob as tampas.
 2. Coloque a bandeja com tudo montado sobre a casca de trás. A borda de trás da
    bandeja encosta na parede de trás e as portas saem pela abertura do I/O.
-3. Encaixe a casca da frente: os 3 pinos entram nos furos da casca de trás.
+3. Encaixe a casca da frente: os 4 pinos entram nos furos da casca de trás.
 4. Por baixo, aperte os 4 parafusos M3 × 8 do fundo da bandeja. Na traseira,
    aperte os 2 parafusos M3 × 8 da bandeja.
 5. **Energia:** passe o jack DC pelo furo da traseira e aperte a porca por
@@ -106,5 +115,5 @@ Faça isto com a fonte **desligada da tomada**.
 - [ ] Depois de 30 minutos ligado e fechado, confira as temperaturas no Ubuntu:
   HDs abaixo de 45 °C (`sudo smartctl -A /dev/sdX`) e CPU abaixo de 80 °C em uso
   normal (`sensors`).
-- [ ] Se os HDs passarem de 45 °C, ajuste a curva da ventoinha na BIOS para
-  girar mais rápido.
+- [ ] Se os HDs passarem de 45 °C, veja se a BIOS permite aumentar a
+  rotação da ventoinha da frente.
