@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gabinete do NAS: Mini-ITX em pé, 2 HDs de 3,5", 1 SSD de 2,5" e ventoinha de 92 mm.
+"""Gabinete do NAS: placa TGT H61-T em pé, 2 HDs de 3,5", 1 SSD de 2,5" e ventoinha de 92 mm.
 
 Desenho próprio. O visual (moldura arredondada com frisos, grade frontal em
 espinha de peixe e tampas laterais com parafusos nos cantos) segue a ideia do
@@ -12,7 +12,8 @@ Uso:
 Eixos (mm), com o gabinete em pé e visto de frente:
     X = largura (esquerda -> direita), Y = profundidade (frente -> trás), Z = altura.
 Lado esquerdo: HDs e SSD. Lado direito: placa-mãe, com os componentes virados para
-a tampa da direita. A traseira tem o recorte do espelho de I/O.
+a tampa da direita. A traseira tem o recorte do espelho de I/O e, acima dele, a
+janela da placa PCIe low profile.
 """
 from __future__ import annotations
 
@@ -30,7 +31,7 @@ SEG = 40  # segmentos por círculo
 
 # ---------------------------------------------------------------- parâmetros
 # Externo
-W, D, H = 138.0, 214.0, 192.0
+W, D, H = 168.0, 214.0, 216.0
 PAREDE = 3.0
 R_ARESTA = 10.0          # arestas no sentido da profundidade (contorno visto de frente)
 R_FACE = 4.0             # contorno da frente e da traseira
@@ -57,7 +58,7 @@ BLOCO_X = (3.0, 13.5)              # a partir da face externa
 BLOCO_Y = 22.0                     # profundidade a partir da frente/traseira
 BLOCO_Z = 24.0                     # altura a partir do piso/teto
 GRADE_PARAF_Y = 11.0               # parafusos da grade: entram pela aba lateral, sob a tampa
-GRADE_PARAF_Z = [40.0, 162.0]
+GRADE_PARAF_Z = [40.0, H - 40.0]
 
 # Janela frontal e grade
 JANELA = 14.0                      # margem da janela a partir das bordas
@@ -84,21 +85,47 @@ BAND_VAO = 3.0                     # entre HD2 e a bandeja
 BAND_ESP = 4.0
 STANDOFF = 6.0                     # espaçador de latão M3 x 6
 PCB = 1.6
-COMP_ALT = 52.0                    # altura livre acima da placa (cooler + PicoPSU)
+COMP_ALT = 52.0                    # altura reservada acima da placa (memória, PicoPSU)
+
+# Cooler Hawin VC-120: 124 x 124 x 68, centrado no soquete
+COOLER_L, COOLER_ALT = 124.0, 68.0
+CPU_U, CPU_V = 62.8, 82.6          # centro do soquete: a partir da borda da CPU e da borda do I/O
 
 # SSD de 2,5" (SFF-8201): 100 x 69,85 x 7; furos inferiores 76,6 x 61,72
 SSD_C, SSD_L, SSD_E = 100.0, 69.85, 7.0
 SSD_Y0, SSD_Z0 = 64.0, 5.0
 
-# Mini-ITX: furos a partir do furo C (vista do lado dos componentes, I/O em cima)
-# C (0, 0); F (154,94, 22,86); H (0, 156,82); J (154,94, 156,82).
-# Furo C fica a 6,35 mm da borda esquerda e 10,16 mm da borda do I/O.
-ITX = 170.0
-ITX_FUROS = [(0.0, 0.0), (154.94, 22.86), (0.0, 156.82), (154.94, 156.82)]
+# Placa-mãe TGT H61-T: 190 mm na borda das portas x 170 mm de profundidade (manual),
+# com a orientação e as posições conferidas na foto oficial. Coordenadas da placa:
+#   u = ao longo da borda das portas, a partir da borda do lado da CPU;
+#   v = profundidade, a partir da borda das portas.
+# Furos C, F, H e J do padrão ATX (Mini-ITX Addendum 2.0, figura 3).
+PLACA_U, PLACA_V = 190.0, 170.0
+FURO_U0, FURO_V0 = 6.35, 10.16     # recuo dos furos até a borda da CPU e a das portas
+PLACA_FUROS = {"C": (FURO_U0 + 157.48, FURO_V0), "F": (FURO_U0, FURO_V0 + 22.86),
+               "H": (FURO_U0 + 157.48, FURO_V0 + 154.94), "J": (FURO_U0, FURO_V0 + 154.94)}
+PLACA_Z0 = 9.0                     # borda do lado da CPU (embaixo)
 IO_LARG, IO_ALT = 158.75, 44.45    # abertura padrão do espelho de I/O
-IO_ABAIXO = 2.24                   # borda da abertura abaixo do topo da placa
+IO_U0 = FURO_U0 + 157.48 - 7.52 - IO_LARG   # começa 2,44 mm além da borda da CPU
+IO_ABAIXO = 2.24 + PCB             # borda da abertura abaixo da face de cima da placa
 IO_OFFSET_Z = 0.0                  # ajuste fino, se a sua placa pedir
 IO_PAREDE = 1.2                    # parede afinada em volta do I/O (o espelho metálico encaixa)
+
+# Placa PCIe low profile (PCIe CEM 2.0, figuras 6-8, 6-9, 6-13 e 6-17).
+# Slot no 2º passo do ATX (20,32 mm depois do slot da Mini-ITX). O lado dos
+# componentes fica virado para longe da CPU. h = altura acima da placa-mãe.
+SLOT_U = FURO_U0 + 157.48 - 1.57 + 20.32
+CARTAO_U = SLOT_U + 0.79           # face dos componentes da placa de rede
+ESP_UC, ESP_LARG = CARTAO_U + 6.40, 18.42   # centro e largura do espelho metálico
+ESP_TOPO, ESP_ALT, ESP_ESP = 71.48, 79.20, 0.86
+ABA_U = (ESP_UC + ESP_LARG / 2 + 3.58 - 18.59, ESP_UC + ESP_LARG / 2 + 3.58)
+ABA_PARAF_U = ABA_U[1] - 4.4       # rasgo do parafuso na aba
+ABA_PARAF_Y = 6.35                 # a partir da face interna da traseira
+CARTAO_ALT, CARTAO_COMP = 72.3, 120.0
+PCI_JANELA_L, PCI_JANELA_H = 14.5, (6.0, 63.0)
+SUP_H = (57.0, ESP_TOPO - ESP_ESP)  # suporte externo da aba
+SUP_PARAF_U, SUP_PARAF_H = (161.5, 172.5), 64.0
+SUP_AJUSTE = 1.5                   # ajuste de altura do suporte (+/-)
 
 # Traseira
 DC_D, DC_X, DC_Z = 11.5, 35.0, 40.0                 # jack DC de painel
@@ -110,22 +137,21 @@ BAND_X0 = HD2_X0 + HD_E + BAND_VAO
 BAND_X1 = BAND_X0 + BAND_ESP
 PCB_X0 = BAND_X1 + STANDOFF
 PCB_X1 = PCB_X0 + PCB
-ITX_Y1 = D - PAREDE - 2.0          # borda do I/O da placa
-ITX_Y0 = ITX_Y1 - ITX
-ITX_Z0 = (H - ITX) / 2
-ITX_Z1 = ITX_Z0 + ITX
+PLACA_Y1 = D - PAREDE - 2.0        # borda das portas
+PLACA_Y0 = PLACA_Y1 - PLACA_V
+PLACA_Z1 = PLACA_Z0 + PLACA_U
 IO_X0 = PCB_X1 - IO_ABAIXO
-IO_ZC = (ITX_Z0 + ITX_Z1) / 2 + IO_OFFSET_Z
+IO_ZC = PLACA_Z0 + IO_U0 + IO_LARG / 2 + IO_OFFSET_Z
 BAND_Y0 = HD_Y0 - 1.0
 INT = (PAREDE, W - PAREDE)         # interior em X
 
 
-def furo_itx(u: float, v: float) -> tuple[float, float]:
-    """Coordenada (Y, Z) de um furo da placa a partir de (u, v) do desenho padrão."""
-    return ITX_Y1 - (v + 10.16), ITX_Z1 - (u + 6.35)
+def zu(u: float) -> float:
+    """Z de uma posição ao longo da borda das portas."""
+    return PLACA_Z0 + u
 
 
-ITX_YZ = [furo_itx(u, v) for u, v in ITX_FUROS]
+PLACA_YZ = [(PLACA_Y1 - v, zu(u)) for u, v in PLACA_FUROS.values()]
 
 
 # ---------------------------------------------------------------- ajudantes
@@ -260,8 +286,8 @@ def casca_inteira() -> M:
     io = ret_arred(IO_X0, IO_X0 + IO_ALT + 0.3, IO_ZC - (IO_LARG + 0.3) / 2,
                    IO_ZC + (IO_LARG + 0.3) / 2, 0.5)
     c = c - ext_xz(io, D - PAREDE - 1, D + 1)
-    bolso = ret_arred(IO_X0 - 4, IO_X0 + IO_ALT + 4, IO_ZC - IO_LARG / 2 - 4,
-                      IO_ZC + IO_LARG / 2 + 4, 2.0)
+    bolso = ret_arred(IO_X0 - 3, IO_X0 + IO_ALT + 3, IO_ZC - IO_LARG / 2 - 3,
+                      IO_ZC + IO_LARG / 2 + 3, 2.0)
     c = c - ext_xz(bolso, D - PAREDE - 1, D - IO_PAREDE)
     c = c - cil("y", (DC_X, DC_Z), DC_D / 2, D - PAREDE - 1, D + 1)
     rasgos = []
@@ -270,6 +296,19 @@ def casca_inteira() -> M:
         rasgos.append(ret_arred(x, x + 2.5, VENT_Z[0], VENT_Z[1], 1.2))
         x += 5.0
     c = c - ext_xz(CS.batch_boolean(rasgos, mf.OpType.Add), D - PAREDE - 1, D + 1)
+
+    # placa PCIe: janela do conector, passagem da aba, rebaixo da lingueta e insertos do suporte
+    c = c + uniao([cil("y", (PCB_X1 + SUP_PARAF_H, zu(u)), 4.5, D - 8.5, D - PAREDE + 0.5)
+                   for u in SUP_PARAF_U])
+    c = c - ext_xz(ret_arred(PCB_X1 + PCI_JANELA_H[0], PCB_X1 + PCI_JANELA_H[1],
+                             zu(ESP_UC) - PCI_JANELA_L / 2, zu(ESP_UC) + PCI_JANELA_L / 2, 1.0),
+                   D - PAREDE - 1, D + 1)
+    c = c - caixa(PCB_X1 + ESP_TOPO - ESP_ESP - 1.8, PCB_X1 + ESP_TOPO + 2.0,
+                  D - PAREDE - 1, D + 1, zu(ABA_U[0]) - 0.7, zu(ABA_U[1]) + 0.7)
+    c = c - caixa(PCB_X1 + ESP_TOPO - ESP_ALT - 1.0, PCB_X1 + 1.5, D - PAREDE - 1, D - PAREDE + 1.0,
+                  zu(ESP_UC) - 6.5, zu(ESP_UC) + 6.5)
+    for u in SUP_PARAF_U:
+        c = c - inserto("y", (PCB_X1 + SUP_PARAF_H, zu(u)), D, -1)
 
     # parafusos da bandeja: fundo (4) e traseira (2)
     xb = BAND_X0 - 6.35
@@ -286,7 +325,7 @@ def casca_inteira() -> M:
 
 
 # pinos de alinhamento entre as duas cascas
-PINOS = [(30.0, "inf"), (105.0, "inf"), (105.0, "sup")]
+PINOS = [(30.0, "inf"), (157.0, "inf"), (50.0, "sup"), (157.0, "sup")]
 
 
 def bloco_pino(x: float, lado: str) -> M:
@@ -432,7 +471,7 @@ def bandeja() -> M:
     furos += [inserto("y", (BAND_X0 - 4.0, zb), y1, -1) for zb in BAND_TRAS_Z]
 
     # furos da placa-mãe: passante + sextavado para porca M3 do lado dos HDs
-    for (yy, zz) in ITX_YZ:
+    for (yy, zz) in PLACA_YZ:
         furos.append(cil("x", (yy, zz), M3_LIVRE / 2, BAND_X0 - 1, BAND_X1 + 1))
         furos.append(cil("x", (yy, zz), 5.7 / math.sqrt(3) + 0.15, BAND_X0 - 1, BAND_X0 + 2.6, 6))
     # SSD: rasgos para os 4 furos inferiores (parafusos pelo lado da placa)
@@ -440,10 +479,38 @@ def bandeja() -> M:
         for zs in (SSD_Z0 + (SSD_L - 61.72) / 2, SSD_Z0 + SSD_L - (SSD_L - 61.72) / 2):
             furos.append(ext_yz(ret_arred(ys - 4 - 1.7, ys + 4 + 1.7, zs - 1.7, zs + 1.7, 1.7),
                                 BAND_X0 - 1, BAND_X1 + 1))
+    # folga da lingueta do espelho PCIe
+    furos.append(caixa(PCB_X1 + ESP_TOPO - ESP_ALT - 1.5, BAND_X1 + 1, y1 - 2.0, y1 + 1,
+                       zu(ESP_UC) - 7.0, zu(ESP_UC) + 7.0))
     # passagens de cabos
     for (ya, yb, za, zb) in PASSAGENS:
         furos.append(ext_yz(ret_arred(ya, yb, za, zb, 4.0), BAND_X0 - 1, BAND_X1 + 1))
     return b - uniao(furos)
+
+
+# ---------------------------------------------------------------- placa PCIe (peças externas)
+def _furos_suporte() -> list[M]:
+    x = PCB_X1 + SUP_PARAF_H
+    return [ext_xz(ret_arred(x - 1.7 - SUP_AJUSTE, x + 1.7 + SUP_AJUSTE, zu(u) - 1.7, zu(u) + 1.7, 1.69),
+                   D - 1, D + 20) for u in SUP_PARAF_U]
+
+
+def suporte_pci() -> M:
+    """Apoio externo da aba do espelho low profile; a altura se ajusta nos rasgos."""
+    x0, x1 = PCB_X1 + SUP_H[0], PCB_X1 + SUP_H[1]
+    z0, z1 = zu(SUP_PARAF_U[0] - 5.5), zu(ABA_U[1])
+    base = ext_xz(ret_arred(x0, x1, z0, z1, 1.5), D, D + 4.0)
+    apoio = ext_xz(ret_arred(x0, x1, zu(SUP_PARAF_U[1] + 6.0), z1, 1.5), D, D + 10.0)
+    s = base + apoio - uniao(_furos_suporte())
+    return s - inserto("x", (D - PAREDE + ABA_PARAF_Y, zu(ABA_PARAF_U)), x1, -1)
+
+
+def espelho_cego() -> M:
+    """Fecha a janela do PCIe enquanto não há placa; usa os mesmos parafusos do suporte."""
+    p = ext_xz(ret_arred(PCB_X1 + 3.0, PCB_X1 + 74.5, zu(ESP_UC) - 10.5, zu(ABA_U[1]) - 0.3, 1.5), D, D + 2.0)
+    asa = ext_xz(ret_arred(PCB_X1 + SUP_H[0], PCB_X1 + SUP_H[1], zu(SUP_PARAF_U[0] - 5.5),
+                           zu(ESP_UC), 1.5), D, D + 2.0)
+    return p + asa - uniao(_furos_suporte())
 
 
 # ---------------------------------------------------------------- componentes (só conferência)
@@ -456,18 +523,31 @@ def componentes() -> dict[str, M]:
         "conectores HD2": caixa(HD2_X0 + HD_E - 12, HD2_X0 + HD_E, HD_Y0 + HD_C, HD_Y0 + HD_C + 12,
                                 HD_Z0 + 5, HD_Z0 + 60),
         "SSD": caixa(BAND_X0 - SSD_E, BAND_X0, SSD_Y0, SSD_Y0 + SSD_C, SSD_Z0, SSD_Z0 + SSD_L),
-        "placa-mãe": caixa(PCB_X0, PCB_X1, ITX_Y0, ITX_Y1, ITX_Z0, ITX_Z1),
-        # componentes altos (cooler, PicoPSU): fora dos 20 mm junto ao I/O, onde só há portas
-        "cooler/PicoPSU (52 mm)": caixa(PCB_X1, PCB_X1 + COMP_ALT, ITX_Y0 + 6, ITX_Y1 - 20,
-                                        ITX_Z0 + 6, ITX_Z1 - 6),
-        "portas de I/O": caixa(PCB_X1, PCB_X1 + 42.0, ITX_Y1 - 30, D + 0.5,
+        "placa-mãe": caixa(PCB_X0, PCB_X1, PLACA_Y0, PLACA_Y1, PLACA_Z0, PLACA_Z1),
+        # memória e PicoPSU: fora dos 20 mm junto ao I/O, onde só há portas
+        "memória/PicoPSU (52 mm)": caixa(PCB_X1, PCB_X1 + COMP_ALT, PLACA_Y0 + 1, PLACA_Y1 - 20,
+                                         PLACA_Z0 + 1, PLACA_Z1 - 1),
+        "cooler VC-120": caixa(PCB_X1, PCB_X1 + COOLER_ALT, PLACA_Y1 - CPU_V - COOLER_L / 2,
+                               PLACA_Y1 - CPU_V + COOLER_L / 2, zu(CPU_U) - COOLER_L / 2,
+                               zu(CPU_U) + COOLER_L / 2),
+        "portas de I/O": caixa(PCB_X1, PCB_X1 + 36.0, PLACA_Y1 - 20, D + 0.5,
                                IO_ZC - IO_LARG / 2 + 1, IO_ZC + IO_LARG / 2 - 1),
+        "placa de rede PCIe": caixa(PCB_X1 + 7.9, PCB_X1 + CARTAO_ALT, D - PAREDE - 1.9 - CARTAO_COMP,
+                                    D - PAREDE - 1.9, zu(CARTAO_U) - 4.2, zu(CARTAO_U) + 14.71),
+        "espelho low profile": caixa(PCB_X1 + ESP_TOPO - 71.46, PCB_X1 + ESP_TOPO, D - PAREDE - ESP_ESP,
+                                     D - PAREDE, zu(ESP_UC) - ESP_LARG / 2, zu(ESP_UC) + ESP_LARG / 2),
+        "lingueta do espelho": caixa(PCB_X1 + ESP_TOPO - ESP_ALT, PCB_X1 + 1, D - PAREDE - ESP_ESP,
+                                     D - PAREDE + 0.7, zu(ESP_UC) - 5.1, zu(ESP_UC) + 5.1),
+        "aba do espelho": caixa(PCB_X1 + ESP_TOPO - ESP_ESP, PCB_X1 + ESP_TOPO, D - PAREDE - ESP_ESP,
+                                D - PAREDE + 11.84, zu(ABA_U[0]), zu(ABA_U[1])),
+        "plugue RJ45": caixa(PCB_X1 + 28.0, PCB_X1 + 54.0, D - PAREDE, D + 30,
+                             zu(ESP_UC) - 6.5, zu(ESP_UC) + 6.5),
         "ventoinha": caixa(FAN_X0, FAN_X0 + FAN, PAREDE + GRADE_ESP + FAN_BOSS,
                            PAREDE + GRADE_ESP + FAN_BOSS + FAN_ESP, FAN_Z0, FAN_Z0 + FAN),
         "botão": cil("y", (BOTAO_X, BOTAO_Z), 8.0, PAREDE + GRADE_ESP, 32.0),
         "jack DC": cil("y", (DC_X, DC_Z), 7.0, D - PAREDE - 15, D - PAREDE),
     }
-    for i, (yy, zz) in enumerate(ITX_YZ):
+    for i, (yy, zz) in enumerate(PLACA_YZ):
         c[f"espaçador {i + 1}"] = cil("x", (yy, zz), 3.2, BAND_X1, PCB_X0)
     return c
 
@@ -497,6 +577,8 @@ def para_impressao(nome: str, m: M) -> M:
         "tampa-direita": (0, -90, 0),
         "grade-frontal": (90, 0, 0),    # face visível na mesa
         "bandeja": (0, 90, 0),          # lado da placa-mãe na mesa
+        "pci-suporte": (90, 0, 0),      # face encostada no gabinete na mesa
+        "pci-espelho-cego": (90, 0, 0),
     }[nome]
     m = m.rotate(giro)
     (x0, y0, z0, x1, y1, z1) = m.bounding_box()
@@ -521,7 +603,11 @@ def main() -> int:
         "tampa-direita": tampa("dir"),
         "grade-frontal": grade(),
         "bandeja": bandeja(),
+        "pci-suporte": suporte_pci(),
+        "pci-espelho-cego": espelho_cego(),
     }
+    # suporte e espelho cego ocupam o mesmo lugar: usa-se um ou outro
+    alternativas = {("pci-suporte", "pci-espelho-cego")}
 
     print(f"Gabinete: {W:.0f} x {D:.0f} x {H:.0f} mm (L x P x A), {W * D * H / 1e6:.1f} L")
     print(f"Placa: PCB em X {PCB_X0:.1f}-{PCB_X1:.1f}; altura livre acima da placa até a tampa: "
@@ -543,6 +629,8 @@ def main() -> int:
     comp = componentes()
     for cn, cm in comp.items():
         for pn, pm in pecas.items():
+            if pn == "pci-espelho-cego" and cn in ("plugue RJ45", "aba do espelho"):
+                continue    # o espelho cego só fica quando não há placa de rede
             v = (cm ^ pm).volume()
             if v > 1.0:
                 ok = False
@@ -550,19 +638,31 @@ def main() -> int:
     nomes = list(pecas)
     for i in range(len(nomes)):
         for j in range(i + 1, len(nomes)):
+            if (nomes[i], nomes[j]) in alternativas:
+                continue
             v = (pecas[nomes[i]] ^ pecas[nomes[j]]).volume()
             if v > 1.0:
                 ok = False
                 print(f"  COLISÃO  {nomes[i]} x {nomes[j]}: {v:.1f}")
+    # entre os próprios componentes (a memória cabe sob o cooler; não entra na conta)
+    pares = [("cooler VC-120", "placa de rede PCIe"), ("cooler VC-120", "portas de I/O"),
+             ("cooler VC-120", "ventoinha"), ("placa-mãe", "ventoinha"), ("placa-mãe", "botão"),
+             ("cooler VC-120", "botão"), ("memória/PicoPSU (52 mm)", "botão")]
+    for a_, b_ in pares:
+        v = (comp[a_] ^ comp[b_]).volume()
+        if v > 1.0:
+            ok = False
+            print(f"  COLISÃO  {a_} x {b_}: {v:.1f}")
     print("  nenhuma" if ok else "")
+    print(f"Folga do cooler até a tampa: {W - TAMPA_ESP - PCB_X1 - COOLER_ALT:.1f} mm")
 
     print("\nMaterial em volta dos furos da placa-mãe na bandeja:")
     b = pecas["bandeja"]
-    for i, (yy, zz) in enumerate(ITX_YZ):
+    for i, (yy, zz) in enumerate(PLACA_YZ):
         anel = cil("x", (yy, zz), 6.0, BAND_X0 + 2.7, BAND_X1) - cil("x", (yy, zz), 2.0, BAND_X0, BAND_X1 + 1)
         frac = (anel ^ b).volume() / anel.volume()
         ok &= frac > 0.99
-        print(f"  furo {'CFHJ'[i]} (Y {yy:.1f}, Z {zz:.1f}): {100 * frac:.0f}% {'ok' if frac > 0.99 else 'FALTA MATERIAL'}")
+        print(f"  furo {list(PLACA_FUROS)[i]} (Y {yy:.1f}, Z {zz:.1f}): {100 * frac:.0f}% {'ok' if frac > 0.99 else 'FALTA MATERIAL'}")
 
     print("\nMaterial em volta dos insertos (parede mínima de 1,5 mm):")
     lista = []   # (peça, eixo, centro, face, sentido, nome)
@@ -579,6 +679,10 @@ def main() -> int:
         lista.append(("bandeja", "y", (BAND_X0 - 4.0, zb), D - PAREDE, -1, "traseira da bandeja"))
     for fx, fz in fan_furos():
         lista.append(("grade-frontal", "y", (fx, fz), PAREDE + GRADE_ESP + FAN_BOSS, -1, "ventoinha"))
+    for u in SUP_PARAF_U:
+        lista.append(("casca-tras", "y", (PCB_X1 + SUP_PARAF_H, zu(u)), D, -1, "suporte PCIe"))
+    lista.append(("pci-suporte", "x", (D - PAREDE + ABA_PARAF_Y, zu(ABA_PARAF_U)), PCB_X1 + SUP_H[1], -1,
+                  "aba da placa PCIe"))
     piores = {}
     for alvo, eixo, centro, face, sentido, nome in lista:
         a0, a1 = sorted((face, face + sentido * (INS_P - 0.3)))
@@ -590,7 +694,7 @@ def main() -> int:
         print(f"  {nome:20s} {100 * frac:5.1f}% {'ok' if frac > 0.97 else 'FALTA MATERIAL'}")
 
     if a.montado:
-        salvar_stl(uniao(list(pecas.values())), a.saida / "montagem.stl")
+        salvar_stl(uniao([m for n, m in pecas.items() if n != "pci-espelho-cego"]), a.saida / "montagem.stl")
     return 0 if ok else 1
 
 

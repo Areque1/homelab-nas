@@ -1,8 +1,8 @@
 # Gabinete do NAS (desenho próprio)
 
-Gabinete em pé para placa **Mini-ITX**, **2 HDs de 3,5"**, **1 SSD de 2,5"**,
-ventoinha de 92 mm e PicoPSU com fonte externa de 12 V. Medidas externas:
-**138 × 214 × 192 mm** (5,7 L). Todas as peças cabem na mesa da
+Gabinete em pé para a placa **TGT H61-T** (170 × 190 mm), **2 HDs de 3,5"**, **1 SSD de 2,5"**,
+ventoinha de 92 mm, cooler de até 68 mm, uma placa PCIe **low profile** e
+PicoPSU com fonte externa de 12 V. Medidas externas: **168 × 214 × 216 mm** (7,8 L). Todas as peças cabem na mesa da
 **Creality Ender-3 V3 KE** (220 × 220 × 240 mm).
 
 ![Gabinete montado](previas/montado.png)
@@ -25,12 +25,14 @@ modificar nem redistribuir.
 
 | Peça | Tamanho na mesa (mm) | PETG |
 |---|---|---:|
-| `casca-frente.stl` | 138 × 192 × 112 | ~165 g |
-| `casca-tras.stl` | 138 × 192 × 107 | ~195 g |
-| `tampa-esquerda.stl` (lado dos HDs, fechada) | 172 × 198 × 3 | ~115 g |
-| `tampa-direita.stl` (lado do cooler, ventilada) | 172 × 198 × 3 | ~95 g |
-| `grade-frontal.stl` | 126 × 180 × 12 | ~55 g |
-| `bandeja.stl` (placa-mãe, HDs e SSD) | 186 × 175 × 65 | ~220 g |
+| `casca-frente.stl` | 168 × 216 × 112 | ~195 g |
+| `casca-tras.stl` | 168 × 216 × 107 | ~250 g |
+| `tampa-esquerda.stl` (lado dos HDs, fechada) | 196 × 198 × 3 | ~130 g |
+| `tampa-direita.stl` (lado do cooler, ventilada) | 196 × 198 × 3 | ~105 g |
+| `grade-frontal.stl` | 156 × 204 × 12 | ~75 g |
+| `bandeja.stl` (placa-mãe, HDs e SSD) | 210 × 175 × 65 | ~240 g |
+| `pci-espelho-cego.stl` (fecha a abertura enquanto não há placa de rede) | 72 × 46 × 2 | ~5 g |
+| `pci-suporte.stl` (prende a placa de rede) | 14 × 47 × 10 | ~5 g |
 
 ![Peças na posição de impressão](previas/pecas.png)
 
@@ -44,12 +46,17 @@ modificar nem redistribuir.
 - **No meio:** a bandeja vertical. Os HDs e o SSD ficam de um lado, e a placa-mãe
   do outro, sobre espaçadores de latão de 6 mm.
 - **Lado direito:** a placa-mãe com os componentes virados para a tampa
-  ventilada. Sobram **54,7 mm** acima da placa (51,7 mm junto às bordas da tampa).
+  ventilada, o processador embaixo e o slot PCIe em cima. Sobram **84,7 mm** acima
+  da placa (81,7 mm junto às bordas da tampa). O cooler de 68 mm fica a 16,7 mm
+  da tampa, por isso ela não precisa de ressalto.
 - **Frente:** a grade com a ventoinha de 92 mm puxando ar para os HDs e a placa,
   e o botão de 12 mm.
 - **Traseira:** a abertura padrão do espelho de I/O (158,75 × 44,45 mm), com a
   parede afinada a 1,2 mm para o espelho metálico encaixar. Também ficam ali o
   jack DC, a saída de ar dos HDs e 2 parafusos da bandeja.
+- **PCIe:** acima do I/O fica a janela para o conector da placa de rede. A aba do
+  espelho low profile atravessa a parede e é parafusada no `pci-suporte`, por
+  fora. Os rasgos do suporte permitem ajustar a altura em ±1,5 mm.
 - **SSD:** fica preso na bandeja, abaixo dos HDs.
 
 ![Por dentro, sem as tampas](previas/interno.png)
@@ -61,8 +68,8 @@ O `gabinete.py` só termina sem erro se todas as conferências passarem:
 - cada peça cabe na mesa da Ender-3 V3 KE;
 - nenhuma peça impressa colide com outra;
 - nenhuma peça colide com os componentes: HDs e seus conectores, SSD, placa,
-  espaço do cooler e da PicoPSU (52 mm acima da placa), portas de I/O,
-  ventoinha, botão, jack DC e espaçadores;
+  cooler VC-120, memória e PicoPSU (52 mm acima da placa), portas de I/O, placa de
+  rede com o espelho e o plugue RJ45, ventoinha, botão, jack DC e espaçadores;
 - há material em volta dos 4 furos da placa-mãe e de todos os insertos
   (parede de pelo menos 1,5 mm).
 
@@ -79,24 +86,37 @@ Parâmetros que você pode precisar ajustar, no topo do `gabinete.py`:
 
 | Parâmetro | Padrão | Quando mudar |
 |---|---|---|
-| `IO_OFFSET_Z` | 0 | se as portas da placa não ficarem centralizadas na abertura do I/O |
+| `IO_OFFSET_Z` | 0 | se as portas da placa não coincidirem com a abertura do I/O |
+| `SLOT_U` | 182,58 mm | se o centro do slot PCIe estiver a outra distância da borda da placa do lado da CPU |
 | `INS_D`, `INS_P` | 4,0 / 6,8 mm | se os insertos do seu kit não forem M3 × 6 mm com 4,5 mm de diâmetro |
-| `COMP_ALT` | 52 mm | altura do cooler ou da PicoPSU acima da placa; acima de 54 mm o gabinete precisa ficar mais largo (`W`) |
+| `COOLER_L`, `COOLER_ALT` | 124 / 68 mm | se trocar o cooler |
+| `COMP_ALT` | 52 mm | altura da PicoPSU e da memória acima da placa |
 | `BOTAO_D` | 12,2 mm | se o botão não for de 12 mm |
 | `DC_D` | 11,5 mm | furo do jack DC de painel que você comprar |
 
 ## Medidas usadas
 
-- **Mini-ITX:** placa de 170 × 170 mm. Furos C (0; 0), F (154,94; 22,86),
-  H (0; 156,82) e J (154,94; 156,82), com o furo C a 6,35 mm da borda esquerda e
-  a 10,16 mm da borda do I/O. Fonte: desenho mecânico do *Thin Mini-ITX System
-  Design Guide* da Intel, figura 5-1.
+- **Placa-mãe TGT H61-T:** 170 × 190 mm
+  ([manual](https://drivers.pichau.com.br/tgt/manual/TGT-H61-T.pdf)). A **borda das
+  portas é a de 190 mm** e a profundidade é de 170 mm. O manual não diz qual é
+  qual: isso saiu da foto oficial de cima, usando como escala os furos do cooler
+  LGA 1155, que formam um quadrado de 75 mm.
+- **Furos da placa:** padrão C, F, H e J do ATX, com 157,48 mm ao longo das portas
+  e 154,94 mm na profundidade; o furo F é recuado 22,86 mm. Ficam a 6,35 mm da borda
+  do lado da CPU e a 10,16 mm da borda das portas. Fonte: *Mini-ITX Addendum 2.0*
+  da Intel, figura 3. Na foto, as posições batem com ~1,5 mm de diferença.
+- **Abertura do I/O:** 158,75 × 44,45 mm, começando 2,44 mm além da borda da placa do
+  lado da CPU e 3,81 mm abaixo da face de cima da placa (*microATX 1.2*, figura 4).
+- **Slot e placa PCIe low profile:** *PCI Express CEM 2.0*, figuras 6-8, 6-9, 6-13 e
+  6-17. Pela norma, o centro do slot fica a 182,6 mm da borda do lado da CPU; na
+  foto, a ~183,6 mm. A janela tem folga para essa diferença, mas confira na placa.
+- **Cooler Hawin VC-120:** 124 × 124 × 68 mm, medida informada pelas lojas.
 - **HD de 3,5":** 147 × 101,6 × 26,1 mm, com furos laterais a 6,35 mm da face de
   baixo (SFF-8301).
 - **SSD de 2,5":** 100 × 69,85 × 7 mm, com furos inferiores a 76,6 × 61,72 mm
   (SFF-8201). Os furos da bandeja são rasgos de ±4 mm.
 
-A posição exata do I/O varia um pouco de placa para placa. Antes de imprimir a
+**Nenhuma dessas medidas da placa foi conferida na peça real ainda.** Antes de imprimir a
 casca de trás, confira com a placa na mão (ver
 [`../docs/montagem.md`](../docs/montagem.md)).
 
