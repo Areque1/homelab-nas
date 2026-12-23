@@ -28,6 +28,7 @@ Os nomes das opções mudam um pouco de placa para placa.
 
 5. Fixe o IP do NAS: no roteador, crie uma reserva de DHCP para o endereço MAC
    da placa de rede. Assim o endereço do painel e das pastas não muda.
+   A ligação direta de 2,5 Gb/s usa outro IP: ver [`melhorias.md`](melhorias.md).
 
 ## 2. CasaOS
 

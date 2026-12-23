@@ -28,6 +28,7 @@ Vídeo de referência (inspiração do visual do gabinete):
 - [x] Capa para a fonte chaveada de 12 V → [`cad/`](cad/) (confirmar as medidas da fonte antes de imprimir)
 - [ ] Instalação do Ubuntu Server e do CasaOS → [`docs/software.md`](docs/software.md)
 - [ ] Fase 2: segundo HD e união dos discos
+- [ ] Rede de 2,5 Gb/s e 16 GB de memória → [`docs/melhorias.md`](docs/melhorias.md)
 
 ## Armazenamento
 
@@ -83,6 +84,15 @@ Modelos, lojas e observações de cada peça: [`docs/compras.md`](docs/compras.m
 
 Passo a passo: [`docs/software.md`](docs/software.md).
 
+## Melhorias futuras
+
+- **Rede de 2,5 Gb/s:** placa PCYES LC2500-1P no NAS e adaptador USB-C UGREEN
+  CM648 no notebook. O gabinete já sai com a abertura para a placa.
+- **Memória:** trocar o pente de 4 GB por um de 8 GB (16 GB em dual channel).
+- **Segundo HD de 4 TB** (fase 2).
+
+Detalhes, limites e passo a passo: [`docs/melhorias.md`](docs/melhorias.md).
+
 ## Estrutura do repositório
 
 ```
@@ -97,6 +107,7 @@ homelab-nas/
 ├── docs/
 │   ├── compras.md    # peças, lojas e cuidados na compra
 │   ├── impressao.md  # configuração da Ender-3 V3 KE e insertos
+│   ├── melhorias.md  # rede de 2,5 Gb/s, memória e fase 2
 │   ├── montagem.md   # passo a passo da montagem
 │   └── software.md   # instalação do Ubuntu Server e do CasaOS
 └── midia/            # fotos da montagem

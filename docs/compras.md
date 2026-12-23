@@ -33,7 +33,8 @@ confira antes de comprar.
   R$ 1.749,90 na Amazon. Vale esperar promoções e evitar vendedor parceiro sem
   reputação.
 - **Fora da conta:** pendrive, monitor, teclado, cabo de rede e ferro de solda
-  (seção 5), e o nobreak opcional (~R$ 350 a 500).
+  (seção 5), o nobreak opcional (~R$ 350 a 500) e as
+  [melhorias futuras](melhorias.md).
 - **Energia:** ligado 24 horas, o NAS gasta ~25-35 W, cerca de 22 kWh por mês,
   algo perto de R$ 20 por mês na conta de luz.
 
@@ -168,3 +169,16 @@ Capa da fonte chaveada:
 - **Nobreak** de 600 VA ou mais: queda de energia no meio de uma gravação pode
   corromper arquivos. Mesmo sem nobreak, configure a BIOS para religar sozinha
   quando a energia voltar (ver [`software.md`](software.md)).
+
+## 7. Melhorias futuras
+
+Nenhum destes itens é necessário agora. O motivo de cada um e a instalação estão em
+[`melhorias.md`](melhorias.md).
+
+| Item | Qtd | Onde vai | Link |
+|---|:---:|---|---|
+| Placa de rede PCYES LC2500-1P (2,5 Gb/s, PCIe x1, com espelho low profile) | 1 | slot PCIe do NAS |[KaBuM](https://www.kabum.com.br/produto/923288/placa-de-rede-2-5g-rj45-pci-e-x1-pcyes-lc2500-1p) |
+| Adaptador UGREEN CM648 (USB-C para RJ45, 2,5 Gb/s) | 1 | notebook | |
+| Cabo de rede Cat5e ou Cat6 | 1 | direto do NAS ao notebook | |
+| Parafuso M3 × 6 cabeça panela + arruela | 1 | aba da placa de rede no `pci-suporte` |o mesmo do SSD |
+| Memória 8 GB DDR3 1600 | 1 | no lugar do pente de 4 GB | |

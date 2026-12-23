@@ -60,7 +60,8 @@ Com a placa-mãe na mão:
    cooler no **CFAN**
    e o botão nos pinos **PWR_SW** do painel frontal.
 6. Sem placa de rede, feche a abertura do PCIe com o `pci-espelho-cego`, por fora,
-   com 2 parafusos M3 × 8.
+   com 2 parafusos M3 × 8. Com placa de rede, siga o
+   [`melhorias.md`](melhorias.md) antes de fechar o gabinete.
 
 ## 4. Fechar o gabinete
 
