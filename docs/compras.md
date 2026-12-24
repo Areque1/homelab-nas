@@ -1,7 +1,7 @@
 # Lista de compras
 
-Peças escolhidas para o NAS, com o motivo de cada uma e o que conferir antes
-de comprar.
+Peças do NAS, com o motivo de cada uma e o que conferir. A placa-mãe, o
+processador, o cooler e a memória já foram comprados; o resto ainda não.
 
 Os links da coluna **Link** foram levantados em 20/12/2026 e não garantem preço
 nem estoque: confira antes de comprar e prefira anúncios vendidos e entregues
@@ -15,40 +15,35 @@ confira antes de comprar.
 
 | Item | Preço estimado |
 |---|---:|
-| Kit B85 Mini-ITX + i5-4670 + 16 GB (AliExpress, com imposto de importação) | R$ 450 – 650 |
-| Cooler Noctua NH-L9i | R$ 390 – 520 |
+| Placa-mãe, processador, cooler e memória (comprados) | R$ 376,46 |
 | Ventoinha Noctua NF-A9 chromax.black | R$ 190 |
 | PicoPSU 300 W | R$ 200 – 325 |
 | Fonte chaveada 12 V 20 A (vendedor bem avaliado) | R$ 40 – 50 |
 | SSD 120 GB | R$ 155 – 185 |
 | PETG branco, 2 rolos de 1 kg | R$ 200 – 240 |
 | Miudezas: insertos, parafusos, espaçadores, botão, jack DC, plugues, cabos SATA em 90°, cabo PP, cabo de força, prensa-cabos, pés | R$ 200 – 280 (estimativa) |
-| **Subtotal sem os HDs** | **~R$ 1.800 – 2.450** |
+| **Subtotal sem os HDs** | **~R$ 1.350 – 1.650** |
 | HD 4 TB CMR (WD Red Plus ou IronWolf), fase 1 | R$ 1.450 – 1.750 |
-| **Total da fase 1 (1 HD)** | **~R$ 3.300 – 4.200** |
+| **Total da fase 1 (1 HD)** | **~R$ 2.800 – 3.400** |
 | Segundo HD de 4 TB, fase 2 | R$ 1.450 – 1.750 |
-| **Total com os 2 HDs** | **~R$ 4.700 – 5.900** |
+| **Total com os 2 HDs** | **~R$ 4.250 – 5.150** |
 
-- **Kit do AliExpress:** o anúncio está em euro (~€ 64 a € 74). Acima de US$ 50
-  entra o imposto de importação; o valor final só aparece no carrinho.
-- **HDs:** são mais da metade do custo. Os preços encontrados foram de R$ 799,
+- **HDs:** são a maior parte do custo. Os preços encontrados foram de R$ 799,
   em agregadores citando a KaBuM e provavelmente de uma oferta antiga, a
   R$ 1.749,90 na Amazon. Vale esperar promoções e evitar vendedor parceiro sem
   reputação.
 - **Fora da conta:** pendrive, monitor, teclado, cabo de rede e ferro de solda
-  (seção 5), e o nobreak opcional (~R$ 350 a 500).
+  (seção 5), o nobreak opcional (~R$ 350 a 500) e as
+  [melhorias futuras](melhorias.md).
 - **Energia:** ligado 24 horas, o NAS gasta ~25-35 W, cerca de 22 kWh por mês,
   algo perto de R$ 20 por mês na conta de luz.
 
-Onde dá para economizar (~R$ 300 a 400):
+Onde dá para economizar (~R$ 150):
 
 - **Ventoinha:** uma ventoinha preta genérica de 92 mm PWM custa ~R$ 30 a 50,
   em vez de R$ 190. Faz um pouco mais de barulho.
-- **Cooler:** há coolers baixos para LGA 1150 por cerca de metade do preço (por
-  exemplo, ID-Cooling IS-40X, ~45 mm). Confira a altura exata e o suporte a
-  LGA 1150 antes de comprar: o limite no gabinete é de 52 mm acima da placa.
-- **Cooler do kit:** se o kit vier com cooler e ele tiver até 52 mm de altura,
-  serve por enquanto.
+  A placa-mãe só tem um conector de 3 pinos para ela, sem controle PWM: a
+  ventoinha de 4 pinos funciona, mas pode girar sempre na rotação máxima.
 
 ## 1. Filamento e insumos de impressão
 
@@ -56,11 +51,10 @@ Onde dá para economizar (~R$ 300 a 400):
 |---|---|---|
 | Filamento 3D X-full PETG 1 kg, 1,75 mm | aguenta ~75-80 °C e imprime sem impressora fechada | |
 | Filamento Voolt3D PETG 1 kg, 1,75 mm (alternativa) | bom enrolamento e medida estável para os encaixes das paredes |[Amazon (branco)](https://www.amazon.com.br/Filamento-PETG-Branco-Dental-1kg/dp/B09HMVW7G5) |
-| Conjunto de insertos roscados M3 (150 peças) | o gabinete e a capa da fonte usam 28, de **M3 × 6 mm com 4,5 mm de diâmetro**; entram com ferro de solda comum |[busca ML](https://lista.mercadolivre.com.br/insertos-roscados-m3) |
+| Conjunto de insertos roscados M3 (150 peças) | o gabinete e a capa da fonte usam 31, de **M3 × 6 mm com 4,5 mm de diâmetro**; entram com ferro de solda comum |[busca ML](https://lista.mercadolivre.com.br/insertos-roscados-m3) |
 
-O gabinete ([`../cad/`](../cad/)) gasta cerca de **850 g de PETG branco**.
-Compre **2 rolos de 1 kg** da mesma marca e cor: um rolo só deixa ~150 g de
-sobra, o que não basta para reimprimir a casca de trás (~195 g) se ela falhar.
+O gabinete ([`../cad/`](../cad/)) gasta cerca de **1 kg de PETG branco**, e a capa da
+fonte, mais ~245 g. Compre **2 rolos de 1 kg** da mesma marca e cor.
 Prefira branco fosco ou acetinado, que esconde melhor as linhas de camada nos
 frisos.
 
@@ -71,9 +65,10 @@ discos e da placa ligados 24 horas.
 
 | Item | Por que | Link |
 |---|---|---|
-| Placa-mãe ASRock H81M-ITX | Mini-ITX 17x17 cm, LGA 1150, até 16 GB DDR3 | |
-| Kit Mini-ITX B85 + i5-4670 + 16 GB DDR3 1600 (alternativa, o do vídeo) | placa, CPU e memória por menos de R$ 450 no AliExpress, com estoque no Brasil |[AliExpress (busca; lojas JINGSHA)](https://www.aliexpress.com/w/wholesale-i5-4670.html) |
-| **Cooler Noctua NH-L9i** (versão para LGA 1150/1155/1156) | 37 mm de altura com a ventoinha; cabe com folga nos 54,7 mm livres do gabinete e é silencioso |[Amazon](https://www.amazon.com.br/Cooler-Processador-CPU-Noctua-NH-L9i/dp/B009VCAJ7W) |
+| **Placa-mãe TGT H61-T** (comprada, R$ 133,00) | LGA 1155, 170 × 190 mm, 2 slots DDR3 (até 16 GB), 4 SATA, 1 PCIe x16 e 1 M.2 |[manual](https://drivers.pichau.com.br/tgt/manual/TGT-H61-T.pdf) |
+| **Intel Core i5-3470** tray (comprado, R$ 103,62) | 4 núcleos, 3,2 a 3,6 GHz, 77 W, com vídeo integrado | |
+| **Cooler Hawin VC-120** (comprado, R$ 15,64) | 124 × 124 × 68 mm, serve no LGA 1155, 80 W segundo as lojas |[Pichau](https://www.pichau.com.br/cooler-para-processador-hawin-vc-120-120mm-preto-hwn-vc120-bk) |
+| **Memória TGT Galadius X 8 GB** DDR3 1600 (comprada, R$ 124,20) | usada com um pente de 4 GB que já tinha: 12 GB | |
 | RGEEK 1106 PicoPSU DC-ATX 12 V 300 W | substitui a fonte ATX, encaixa direto no conector de 24 pinos |[Mercado Livre](https://produto.mercadolivre.com.br/MLB-2611411524-fonte-pico-dc-12v-300w-24-pin-atxmini-itx-psu-_JM) |
 | Fonte chaveada 12 V 20 A 240 W bivolt | sobra corrente na linha de 12 V para a partida de dois HDs ao mesmo tempo |[Mercado Livre](https://www.mercadolivre.com.br/fonte-chaveada-estabilizada-12v-20a-240w-bivolt/p/MLB45596759) |
 | Plugue P4 macho 5,5x2,5 mm (2 unidades) | um no cabo da fonte (entra no jack da traseira), outro no cabo interno até a PicoPSU |[busca ML](https://lista.mercadolivre.com.br/plugue-p4-macho-5,5x2,5) |
@@ -81,15 +76,14 @@ discos e da placa ligados 24 horas.
 
 Antes de comprar:
 
-- **Kit upgrade:** confirme se a placa do anúncio é **Mini-ITX** (17x17 cm). Se
-  for Micro-ATX (24,4x24,4 cm), o gabinete muda de tamanho. Pergunte ao
-  vendedor se o **espelho de I/O** vem junto: placas avulsas de kit às vezes
-  vêm sem ele. Sem o espelho, a abertura traseira fica com frestas.
-- **Cooler:** compre o **NH-L9i** comum, que traz suporte para LGA 1150. O
-  NH-L9i-17xx é só para LGA 1700 e **não serve**. Para um NAS, que passa a
-  maior parte do tempo parado, ele dá conta do i5 (84 W). Em uso pesado e
-  contínuo, ele trabalha perto do limite. Um cooler mais alto, de até ~47 mm,
-  também cabe no gabinete.
+- **Placa-mãe:** ao chegar, faça as conferências do
+  [`montagem.md`](montagem.md) **antes de imprimir**. Confira se o espelho de I/O
+  veio na caixa.
+- **Cooler:** os 80 W ficam muito perto dos 77 W do i5-3470. Serve para um NAS, que
+  passa a maior parte do tempo parado, mas acompanhe a temperatura em uso pesado.
+  O processador tray não traz pasta térmica: veja se veio com o cooler.
+- **Memória 8 GB + 4 GB:** funciona, com parte da memória fora do dual channel. Se
+  os pentes tiverem velocidades diferentes, os dois rodam na do mais lento.
 - **PicoPSU:** a placa precisa do conector de 24 pinos **e** do P4 de 4 pinos
   da CPU; confira se o modelo traz o cabo do P4 e quantos cabos SATA de energia
   ele tem. Confira também o plugue de entrada (5,5x2,5 mm ou bloco de 4 pinos)
@@ -122,8 +116,8 @@ Antes de comprar:
 - **CMR, não SMR:** confira o modelo exato na ficha do fabricante. Seagate
   Barracuda, WD Blue e WD Red (sem "Plus") de 4 TB costumam ser SMR, que fica
   muito lento em gravações longas e não serve para NAS.
-- **Portas SATA:** a ASRock H81M-ITX tem 2 SATA3 e 2 SATA2. SSD na SATA3; os
-  HDs podem ir nas SATA2 sem perda. Se a placa vier no kit, conte as portas.
+- **Portas SATA:** a TGT H61-T tem 4, todas SATA 2.0 pelo manual (algumas
+  lojas anunciam 6 Gb/s). Os HDs não perdem velocidade com isso.
 - **Energia:** cada HD puxa ~2 A no 12 V ao começar a girar (~5 A os dois); a
   fonte de 20 A sobra. Confira quantos conectores SATA de energia a PicoPSU
   tem e use o divisor se faltar.
@@ -144,6 +138,7 @@ Para montar o gabinete de [`../cad/`](../cad/) (passo a passo em
 | Porca M3 | 4 | trava dos espaçadores, embutida na bandeja |[busca ML](https://lista.mercadolivre.com.br/porca-m3) |
 | Parafuso M3 × 5 com arruela (ou os que vêm com a placa) | 4 | placa-mãe nos espaçadores |[busca ML](https://lista.mercadolivre.com.br/parafuso-m3x5) |
 | Parafuso M3 × 8 escareado | 18 | tampas (8), grade (4), fundo (4) e traseira (2) da bandeja |[busca ML](https://lista.mercadolivre.com.br/parafuso-m3x8-cabeca-chata) |
+| Parafuso M3 × 8 cabeça panela + arruela | 2 | espelho cego ou suporte do PCIe, na traseira |[busca ML](https://lista.mercadolivre.com.br/parafuso-m3x8) |
 | Parafuso M3 × 30 + arruela | 4 | ventoinha |[busca ML](https://lista.mercadolivre.com.br/parafuso-m3x30) |
 | Parafuso M3 × 6 cabeça panela | 4 | SSD na bandeja |[busca ML](https://lista.mercadolivre.com.br/parafuso-m3x6) |
 | Parafuso 6-32 × 1/4" (parafuso padrão de HD) | 8 | HDs nos trilhos |[busca ML](https://lista.mercadolivre.com.br/parafuso-hd-6-32) |
@@ -167,10 +162,23 @@ Capa da fonte chaveada:
 | Pendrive de 8 GB ou mais | gravar o instalador do Ubuntu Server |
 | Monitor com HDMI (ou VGA/DVI, conforme a placa) e teclado USB | instalação e ajustes da BIOS; depois o NAS fica sem monitor |
 | Cabo de rede Cat5e ou Cat6 | ligar o NAS ao roteador; Wi-Fi não serve para NAS |
-| Pasta térmica | só se o cooler não trouxer (o NH-L9i já vem com a NT-H1) |
+| Pasta térmica | só se o cooler não trouxer |
 
 ## 6. Opcional
 
 - **Nobreak** de 600 VA ou mais: queda de energia no meio de uma gravação pode
   corromper arquivos. Mesmo sem nobreak, configure a BIOS para religar sozinha
   quando a energia voltar (ver [`software.md`](software.md)).
+
+## 7. Melhorias futuras
+
+Nenhum destes itens é necessário agora. O motivo de cada um e a instalação estão em
+[`melhorias.md`](melhorias.md).
+
+| Item | Qtd | Onde vai | Link |
+|---|:---:|---|---|
+| Placa de rede PCYES LC2500-1P (2,5 Gb/s, PCIe x1, com espelho low profile) | 1 | slot PCIe do NAS |[KaBuM](https://www.kabum.com.br/produto/923288/placa-de-rede-2-5g-rj45-pci-e-x1-pcyes-lc2500-1p) |
+| Adaptador UGREEN CM648 (USB-C para RJ45, 2,5 Gb/s) | 1 | notebook | |
+| Cabo de rede Cat5e ou Cat6 | 1 | direto do NAS ao notebook | |
+| Parafuso M3 × 6 cabeça panela + arruela | 1 | aba da placa de rede no `pci-suporte` |o mesmo do SSD |
+| Memória 8 GB DDR3 1600 | 1 | no lugar do pente de 4 GB | |
