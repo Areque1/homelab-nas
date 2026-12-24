@@ -83,7 +83,9 @@ Antes de comprar:
   passa a maior parte do tempo parado, mas acompanhe a temperatura em uso pesado.
   O processador tray não traz pasta térmica: veja se veio com o cooler.
 - **Memória 8 GB + 4 GB:** funciona, com parte da memória fora do dual channel. Se
-  os pentes tiverem velocidades diferentes, os dois rodam na do mais lento.
+  os pentes tiverem velocidades diferentes, os dois rodam na do mais lento. O
+  pente de 4 GB precisa ser DDR3 de **desktop** (DIMM, ~133 mm de comprimento): o
+  de notebook (SO-DIMM, ~68 mm) não encaixa na placa.
 - **PicoPSU:** a placa precisa do conector de 24 pinos **e** do P4 de 4 pinos
   da CPU; confira se o modelo traz o cabo do P4 e quantos cabos SATA de energia
   ele tem. Confira também o plugue de entrada (5,5x2,5 mm ou bloco de 4 pinos)
@@ -173,12 +175,14 @@ Capa da fonte chaveada:
 ## 7. Melhorias futuras
 
 Nenhum destes itens é necessário agora. O motivo de cada um e a instalação estão em
-[`melhorias.md`](melhorias.md).
+[`melhorias.md`](melhorias.md). Preços vistos em 23/12/2026, sem frete.
 
-| Item | Qtd | Onde vai | Link |
-|---|:---:|---|---|
-| Placa de rede PCYES LC2500-1P (2,5 Gb/s, PCIe x1, com espelho low profile) | 1 | slot PCIe do NAS |[KaBuM](https://www.kabum.com.br/produto/923288/placa-de-rede-2-5g-rj45-pci-e-x1-pcyes-lc2500-1p) |
-| Adaptador UGREEN CM648 (USB-C para RJ45, 2,5 Gb/s) | 1 | notebook | |
-| Cabo de rede Cat5e ou Cat6 | 1 | direto do NAS ao notebook | |
-| Parafuso M3 × 6 cabeça panela + arruela | 1 | aba da placa de rede no `pci-suporte` |o mesmo do SSD |
-| Memória 8 GB DDR3 1600 | 1 | no lugar do pente de 4 GB | |
+| Item | Qtd | Onde vai | Preço | Link |
+|---|:---:|---|---:|---|
+| Placa de rede PCYES LC2500-1P (2,5 Gb/s, PCIe x1, com espelho low profile) | 1 | slot PCIe do NAS | R$ 127 – 134 |[KaBuM](https://www.kabum.com.br/produto/923288/placa-de-rede-2-5g-rj45-pci-e-x1-pcyes-lc2500-1p) |
+| Adaptador UGREEN CM648 (USB-C para RJ45, 2,5 Gb/s) | 1 | notebook | R$ 160 – 190 |[Mercado Livre](https://www.mercadolivre.com.br/adaptador-usb-ugreen-usbc-para-rj45-giga-25gbps-cm648/up/MLBU4504029920) |
+| Cabo de rede Cat5e ou Cat6 | 1 | direto do NAS ao notebook | — | |
+| Parafuso M3 × 6 cabeça panela + arruela | 1 | aba da placa de rede no `pci-suporte` | — |o mesmo do SSD |
+| Memória 8 GB DDR3 1600 | 1 | no lugar do pente de 4 GB | ~R$ 124 (o que paguei no TGT Galadius X) | |
+
+Total aproximado: **R$ 410 a 450**, sem o segundo HD.

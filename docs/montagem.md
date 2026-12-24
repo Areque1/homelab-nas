@@ -112,7 +112,7 @@ Faça isto com a fonte **desligada da tomada**.
 ## 6. Primeira ligação
 
 - [ ] Primeiro teste com as tampas abertas: o ventilador da frente gira, a placa
-  liga pelo botão e a BIOS mostra o SSD e os 2 HDs.
+  liga pelo botão e a BIOS mostra o SSD e o HD (os 2 HDs, na fase 2).
 - [ ] Depois de 30 minutos ligado e fechado, confira as temperaturas no Ubuntu:
   HDs abaixo de 45 °C (`sudo smartctl -A /dev/sdX`) e CPU abaixo de 80 °C em uso
   normal (`sensors`).

@@ -102,6 +102,7 @@ homelab-nas/
 ├── cad/
 │   ├── gabinete.py   # modelo paramétrico do gabinete (gera os STL e confere encaixes)
 │   ├── capa_fonte.py # capa da fonte chaveada de 12 V
+│   ├── previas.py    # refaz as imagens do gabinete
 │   ├── stl/          # peças prontas para imprimir
 │   └── previas/      # imagens do gabinete
 ├── docs/

@@ -2,8 +2,9 @@
 
 Gabinete em pé para a placa **TGT H61-T** (170 × 190 mm), **2 HDs de 3,5"**, **1 SSD de 2,5"**,
 ventoinha de 92 mm, cooler de até 68 mm, uma placa PCIe **low profile** e
-PicoPSU com fonte externa de 12 V. Medidas externas: **168 × 214 × 216 mm** (7,8 L). Todas as peças cabem na mesa da
-**Creality Ender-3 V3 KE** (220 × 220 × 240 mm).
+PicoPSU com fonte externa de 12 V. Medidas externas: **168 × 214 × 216 mm**
+(7,8 L). Todas as peças cabem na mesa da **Creality Ender-3 V3 KE**
+(220 × 220 × 240 mm).
 
 ![Gabinete montado](previas/montado.png)
 
@@ -20,6 +21,7 @@ modificar nem redistribuir.
 |---|---|
 | [`gabinete.py`](gabinete.py) | modelo paramétrico: gera os STL e confere encaixes e colisões |
 | [`capa_fonte.py`](capa_fonte.py) | capa da fonte chaveada de 12 V, no mesmo esquema |
+| [`previas.py`](previas.py) | refaz as imagens do gabinete em `previas/` |
 | [`stl/`](stl/) | peças prontas, já na posição de impressão |
 | [`previas/`](previas/) | imagens geradas a partir do modelo |
 
@@ -80,6 +82,13 @@ python3 -m venv .venv
 .venv/bin/pip install -r cad/requirements.txt
 .venv/bin/python cad/gabinete.py           # refaz cad/stl/ e mostra as conferências
 .venv/bin/python cad/gabinete.py --montado # também salva stl/montagem.stl, só para ver montado
+```
+
+Se mudar o modelo, refaça também as imagens:
+
+```bash
+.venv/bin/pip install -r cad/requirements-previas.txt
+.venv/bin/python cad/previas.py
 ```
 
 Parâmetros que você pode precisar ajustar, no topo do `gabinete.py`:
@@ -154,10 +163,3 @@ Este projeto (modelos, código e documentação) está sob a
 [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](../LICENSE).
 Qualquer pessoa pode imprimir, modificar e redistribuir, inclusive para vender,
 desde que dê o crédito, indique o que mudou e mantenha o link da licença.
-
-## Alternativa com licença aberta
-
-Se quiser um gabinete já testado por outras pessoas, o
-[Mini ITX NAS](https://www.printables.com/model/1132164-mini-itx-nas), de
-HoustonsProblem (CC BY 4.0), comporta 4 HDs e 1 SSD com ventoinha de 120 mm. A
-maior peça dele mede 178 × 178 × 185 mm e também cabe na Ender-3 V3 KE.
