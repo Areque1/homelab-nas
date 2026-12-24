@@ -163,10 +163,3 @@ Este projeto (modelos, código e documentação) está sob a
 [Creative Commons Atribuição 4.0 Internacional (CC BY 4.0)](../LICENSE).
 Qualquer pessoa pode imprimir, modificar e redistribuir, inclusive para vender,
 desde que dê o crédito, indique o que mudou e mantenha o link da licença.
-
-## Alternativa com licença aberta
-
-Se quiser um gabinete já testado por outras pessoas, o
-[Mini ITX NAS](https://www.printables.com/model/1132164-mini-itx-nas), de
-HoustonsProblem (CC BY 4.0), comporta 4 HDs e 1 SSD com ventoinha de 120 mm. A
-maior peça dele mede 178 × 178 × 185 mm e também cabe na Ender-3 V3 KE.

@@ -24,14 +24,14 @@ Parta do perfil de PETG da Ender-3 V3 KE no Creality Print e ajuste:
 
 | Ordem | Peça | Observação |
 |---|---|---|
-| 1 | `grade-frontal.stl` | menor peça: serve para testar o furo do botão, os insertos e a ventoinha |
-| 2 | `bandeja.stl` | antes de imprimir, confira os furos da placa (ver [`montagem.md`](montagem.md)) |
-| 3 | `casca-frente.stl` | a face da frente fica na mesa |
-| 4 | `casca-tras.stl` | confira a posição do I/O antes (ver [`montagem.md`](montagem.md)) |
-| 5 | `tampa-esquerda.stl` | lado dos HDs, fechada |
-| 6 | `tampa-direita.stl` | lado do cooler, com rasgos de ventilação |
-| 7 | `pci-espelho-cego.stl` | fecha a abertura do PCIe por enquanto |
-| 8 | `pci-suporte.stl` | só quando for instalar a placa de rede |
+| 1 | `pci-suporte.stl` | menor peça (~5 g): serve para testar o PETG e o furo do inserto; guarde para a placa de rede |
+| 2 | `grade-frontal.stl` | serve para testar o furo do botão e a ventoinha |
+| 3 | `bandeja.stl` | antes de imprimir, confira os furos da placa (ver [`montagem.md`](montagem.md)) |
+| 4 | `casca-frente.stl` | a face da frente fica na mesa |
+| 5 | `casca-tras.stl` | confira a posição do I/O antes (ver [`montagem.md`](montagem.md)) |
+| 6 | `tampa-esquerda.stl` | lado dos HDs, fechada |
+| 7 | `tampa-direita.stl` | lado do cooler, com rasgos de ventilação |
+| 8 | `pci-espelho-cego.stl` | fecha a abertura do PCIe por enquanto |
 
 ## Filamento
 
